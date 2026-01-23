@@ -21,10 +21,10 @@ function CleanStructure() {
             <mesh ref={meshRef} scale={[3, 3, 3]}>
                 <icosahedronGeometry args={[1, 2]} />
                 <meshBasicMaterial
-                    color="#333"
+                    color="#E0E0E0" // Platinum/Light Silver
                     wireframe={true}
                     transparent
-                    opacity={0.05} // Extremely subtle
+                    opacity={0.8} // Increased visibility
                 />
             </mesh>
         </Float>
