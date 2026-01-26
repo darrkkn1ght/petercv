@@ -9,7 +9,7 @@ export default function ContactSection() {
             </p>
 
             <a
-                href="mailto:hello@example.com"
+                href="peteradewaletomiwa@gmail.com"
                 className="px-10 py-4 bg-white text-black font-bold rounded-full hover:scale-105 transition-transform"
             >
                 Get in Touch
