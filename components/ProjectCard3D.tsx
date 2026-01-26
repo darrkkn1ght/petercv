@@ -13,6 +13,9 @@ export default function ProjectCard3D({ project }: { project: Project }) {
     const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
         if (!cardRef.current || !contentRef.current) return;
 
+        // Disable tilt on mobile/tablets for performance and better touch scrolling
+        if (typeof window !== 'undefined' && window.innerWidth < 1024) return;
+
         const rect = cardRef.current.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
