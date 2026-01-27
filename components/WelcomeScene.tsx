@@ -71,6 +71,21 @@ function BrokenSections({ isMobile }: { isMobile: boolean }) {
         return panelArray;
     }, []);
 
+    // Track mouse globally since canvas has pointer-events-none
+    useEffect(() => {
+        const handleMouseMove = (e: MouseEvent) => {
+            // Convert to -1 to 1 range (normalized)
+            mouseX.current = (e.clientX / window.innerWidth) * 2 - 1;
+            mouseY.current = -(e.clientY / window.innerHeight) * 2 + 1;
+        };
+
+        if (!isMobile) {
+            window.addEventListener('mousemove', handleMouseMove);
+        }
+
+        return () => window.removeEventListener('mousemove', handleMouseMove);
+    }, [isMobile]);
+
     // Animation loop
     useFrame((state, delta) => {
         if (!groupRef.current) return;
@@ -80,9 +95,7 @@ function BrokenSections({ isMobile }: { isMobile: boolean }) {
 
         // Desktop: Mouse parallax
         if (!isMobile) {
-            const { pointer } = state;
-            mouseX.current = pointer.x;
-            mouseY.current = pointer.y;
+            // Mouse position is now updated via event listener
 
             // Apply rotation based on mouse with smooth lerp
             const targetRotationY = mouseX.current * 0.3;
@@ -184,7 +197,7 @@ export default function WelcomeScene() {
     const isMobile = useIsMobile();
 
     return (
-        <div className="absolute inset-0 z-0 bg-[#0a0a0a] overflow-hidden">
+        <div className="absolute inset-0 z-0 bg-[#0a0a0a] overflow-hidden pointer-events-none">
             {/* 
          dpr=[1, 1.5] handles pixel ratio for sharp rendering on high-res screens without killing mobile.
          antialias: false is generally recommended when using EffectComposer to prevent double-AA, 

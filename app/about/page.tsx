@@ -5,7 +5,9 @@ import { skills, personalInfo } from '@/data/projects';
 
 export default function AboutPage() {
     return (
-        <main className="min-h-screen bg-[#020202] text-white flex flex-col items-center py-20 px-6">
+        <main className="relative min-h-screen text-white flex flex-col items-center py-20 px-6 z-10">
+            {/* Dark overlay to dim the 3D background */}
+            <div className="fixed inset-0 bg-[#020202]/90 -z-10" />
 
             <div className="max-w-3xl w-full">
                 <Link href="/work" className="text-gray-500 hover:text-[#00d4ff] transition-colors uppercase text-xs tracking-widest mb-12 block">
@@ -79,7 +81,7 @@ export default function AboutPage() {
                 {/* Contact */}
                 <section>
                     <h3 className="text-xl font-bold border-b border-gray-800 pb-4 mb-8 uppercase tracking-wider text-gray-500">Contact</h3>
-                    <div className="bg-white/5 p-8 rounded-2xl border border-white/10">
+                    <div className="bg-white/5 p-8 rounded-2xl border border-white/10 backdrop-blur-sm">
                         <div className="flex flex-col md:flex-row gap-8 justify-between items-center">
                             <div>
                                 <p className="text-gray-400 mb-2">Available for new opportunities</p>

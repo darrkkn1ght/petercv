@@ -28,8 +28,11 @@ export default function Navbar() {
                 {/* Contact Separator */}
                 <div className="w-px h-4 bg-white/20"></div>
                 <Link
-                    href="#contact"
-                    className="text-sm font-bold uppercase tracking-widest text-[#00d4ff] hover:text-[#55e0ff] transition-colors"
+                    href="/contact"
+                    className={`text-sm font-bold uppercase tracking-widest transition-colors ${pathname === '/contact'
+                            ? 'text-[#00d4ff]'
+                            : 'text-[#00d4ff] hover:text-[#55e0ff]'
+                        }`}
                 >
                     Contact
                 </Link>
