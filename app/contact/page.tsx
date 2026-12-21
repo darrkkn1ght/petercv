@@ -80,12 +80,13 @@ export default function ContactPage() {
     <main className="mx-auto max-w-6xl px-5 pt-28 pb-24 sm:px-8 sm:pt-36 sm:pb-32">
       {/* Header */}
       <header className="border-b border-[var(--border)] pb-12 space-y-4">
-        <p className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[var(--accent)]">
+        <p className="text-sm font-semibold text-[var(--accent)]">
           Contact · Start a Conversation
         </p>
-        <h1 className="font-serif-display text-5xl leading-[0.98] text-[var(--ink)] sm:text-6xl md:text-7xl">
+        <h1 className="font-display text-5xl leading-[0.96] text-[var(--ink)] sm:text-6xl md:text-7xl">
           Let&apos;s build something{' '}
-          <span className="italic text-[var(--ink-muted)]">worth shipping.</span>
+          <span className="text-[var(--ink-muted)]">worth shipping</span>
+          <span className="text-[var(--accent)]">.</span>
         </h1>
         <p className="max-w-2xl text-base leading-relaxed text-[var(--ink-muted)] sm:text-lg">
           Whether you need a full-stack product built from scratch, an architectural
@@ -99,14 +100,14 @@ export default function ContactPage() {
         <div className="lg:col-span-5 space-y-8">
           <Reveal>
             <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)]/60 p-6 space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg)] px-3 py-1 font-mono-tech text-[11px] text-[var(--ink)]">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg)] px-3.5 py-1.5 text-xs font-medium text-[var(--ink)]">
                 <span className="h-2 w-2 rounded-full bg-[var(--emerald)]" />
                 <span>{siteConfig.availability}</span>
               </div>
 
               <div className="space-y-5">
                 <div>
-                  <div className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[var(--ink-subtle)]">
+                  <div className="text-xs font-medium uppercase tracking-wider text-[var(--ink-subtle)]">
                     Direct Email
                   </div>
                   <div className="mt-1 flex flex-wrap items-center gap-3">
@@ -117,16 +118,16 @@ export default function ContactPage() {
                       {siteConfig.email}
                     </a>
                   </div>
-                  <div className="mt-2">
+                  <div className="mt-2.5">
                     <CopyEmailButton
                       label="Copy email address"
-                      className="rounded-full border border-[var(--border-strong)] bg-[var(--bg)] px-3.5 py-1.5 font-mono-tech text-[11px] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                      className="rounded-full border border-[var(--border-strong)] bg-[var(--bg)] px-4 py-1.5 text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]"
                     />
                   </div>
                 </div>
 
                 <div className="border-t border-[var(--border)] pt-4">
-                  <div className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[var(--ink-subtle)]">
+                  <div className="text-xs font-medium uppercase tracking-wider text-[var(--ink-subtle)]">
                     WhatsApp (Fastest Reply)
                   </div>
                   <div className="mt-2 flex flex-wrap items-center gap-3">
@@ -143,7 +144,7 @@ export default function ContactPage() {
                 </div>
 
                 <div className="border-t border-[var(--border)] pt-4">
-                  <div className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[var(--ink-subtle)]">
+                  <div className="text-xs font-medium uppercase tracking-wider text-[var(--ink-subtle)]">
                     Phone
                   </div>
                   <a
@@ -155,7 +156,7 @@ export default function ContactPage() {
                 </div>
 
                 <div className="border-t border-[var(--border)] pt-4">
-                  <div className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[var(--ink-subtle)]">
+                  <div className="text-xs font-medium uppercase tracking-wider text-[var(--ink-subtle)]">
                     Location
                   </div>
                   <div className="mt-1 text-sm text-[var(--ink)]">
@@ -168,7 +169,7 @@ export default function ContactPage() {
 
           <Reveal delay={0.05}>
             <div className="space-y-3">
-              <p className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[var(--ink-subtle)]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-subtle)]">
                 Profiles
               </p>
               <div className="grid grid-cols-2 gap-3">
@@ -185,8 +186,8 @@ export default function ContactPage() {
                     rel="noopener noreferrer"
                     className="rounded-xl border border-[var(--border)] bg-[var(--surface)]/40 p-4 transition-colors hover:border-[var(--accent)]"
                   >
-                    <div className="text-sm font-medium text-[var(--ink)]">{social.label}</div>
-                    <div className="mt-0.5 font-mono-tech text-[11px] text-[var(--ink-muted)] truncate">
+                    <div className="text-sm font-semibold text-[var(--ink)]">{social.label}</div>
+                    <div className="mt-0.5 text-xs text-[var(--ink-muted)] truncate">
                       {social.handle}
                     </div>
                   </a>
@@ -225,7 +226,7 @@ export default function ContactPage() {
                 <form onSubmit={handleSubmit} className="space-y-6">
                   {/* Scope selector */}
                   <div className="space-y-2.5">
-                    <label className="block font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+                    <label className="block text-xs font-semibold text-[var(--ink-muted)]">
                       Project Scope (Select all that apply)
                     </label>
                     <div className="flex flex-wrap gap-2">
@@ -236,9 +237,9 @@ export default function ContactPage() {
                             key={scope}
                             type="button"
                             onClick={() => toggleScope(scope)}
-                            className={`rounded-full px-3.5 py-1.5 font-mono-tech text-[11px] transition-colors cursor-pointer ${
+                            className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                               active
-                                ? 'bg-[var(--ink)] text-[var(--bg)] font-medium'
+                                ? 'bg-[var(--accent)] text-white'
                                 : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--ink-muted)] hover:border-[var(--border-strong)] hover:text-[var(--ink)]'
                             }`}
                           >
@@ -253,7 +254,7 @@ export default function ContactPage() {
                     <div className="space-y-2">
                       <label
                         htmlFor="contact-name"
-                        className="block font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[var(--ink-muted)]"
+                        className="block text-xs font-semibold text-[var(--ink-muted)]"
                       >
                         Your Name *
                       </label>
@@ -271,7 +272,7 @@ export default function ContactPage() {
                     <div className="space-y-2">
                       <label
                         htmlFor="contact-email"
-                        className="block font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[var(--ink-muted)]"
+                        className="block text-xs font-semibold text-[var(--ink-muted)]"
                       >
                         Email Address *
                       </label>
@@ -291,7 +292,7 @@ export default function ContactPage() {
                     <div className="space-y-2">
                       <label
                         htmlFor="contact-org"
-                        className="block font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[var(--ink-muted)]"
+                        className="block text-xs font-semibold text-[var(--ink-muted)]"
                       >
                         Company / Team (Optional)
                       </label>
@@ -310,7 +311,7 @@ export default function ContactPage() {
                     <div className="space-y-2">
                       <label
                         htmlFor="contact-timeline"
-                        className="block font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[var(--ink-muted)]"
+                        className="block text-xs font-semibold text-[var(--ink-muted)]"
                       >
                         Target Timeline (Optional)
                       </label>
@@ -330,7 +331,7 @@ export default function ContactPage() {
                   <div className="space-y-2">
                     <label
                       htmlFor="contact-message"
-                      className="block font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[var(--ink-muted)]"
+                      className="block text-xs font-semibold text-[var(--ink-muted)]"
                     >
                       Project Brief *
                     </label>
