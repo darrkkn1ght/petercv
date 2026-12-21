@@ -524,11 +524,93 @@ export const projects: Project[] = [
   },
 
   // =========================================================================
-  // SELECTED EARLIER WORK TIER (07 — 11)
+  // SELECTED EARLIER WORK TIER (07 — 12)
   // =========================================================================
   {
-    slug: "salesly",
+    slug: "tamberma",
     index: "07",
+    title: "Tamberma Restaurant",
+    subtitle: "Multi-cuisine hospitality & dining web experience",
+    tier: "archive",
+    category: "Mobile & Web",
+    year: "2024",
+    role: "Frontend Developer & Designer",
+    status: "Live",
+    summary:
+      "A modern multi-cuisine restaurant website featuring animated menus, curated culinary galleries, guest testimonials, and location integration.",
+    problem: "Translating the atmosphere of a multi-cuisine dining destination into an engaging, mobile-friendly web presence.",
+    purpose: "Provide guests with effortless menu exploration, visual storytelling, and venue information.",
+    contributions: [
+      "Designed and built the responsive React + Tailwind CSS interface with Framer Motion menu animations.",
+      "Deployed and optimized imagery for fast mobile browsing.",
+    ],
+    designDecisions: [
+      "Paired atmospheric food photography with structured menu hierarchy for quick mobile scanning.",
+    ],
+    architecture: [
+      { layer: "Frontend", tech: "React · Tailwind CSS · Framer Motion", detail: "Animated menu sections, gallery, and venue details." },
+    ],
+    features: [
+      "Animated multi-cuisine menu showcase",
+      "Curated image galleries and guest testimonials",
+      "Responsive layout with location integration",
+    ],
+    challenges: [
+      { challenge: "Balancing rich food photography with smooth scroll performance.", solution: "Used lightweight Framer Motion viewport triggers and responsive layout sizing." },
+    ],
+    techStack: ["React", "Tailwind CSS", "Framer Motion"],
+    visualType: "screenshot",
+    previewVariant: "screenshot",
+    image: "/projects/tamberma-restaurant.png",
+    liveUrl: "https://tamberma-restaurant.onrender.com",
+    githubUrl: "https://github.com/darrkkn1ght/tamberma-restaurant",
+    accent: "#F43F5E",
+    highlights: ["Hospitality UX", "Framer Motion", "Live on Render"],
+  },
+  {
+    slug: "taskly",
+    index: "08",
+    title: "Taskly",
+    subtitle: "Conversion-focused startup landing page with smooth motion",
+    tier: "archive",
+    category: "Mobile & Web",
+    year: "2024",
+    role: "Frontend Engineer",
+    status: "Live",
+    summary:
+      "A modern startup landing page built with React, TypeScript, Vite, Tailwind CSS, and Framer Motion — featuring scroll choreography, form validation, and conversion-focused product presentation.",
+    problem: "Early-stage productivity startups need high-converting landing pages that communicate product value immediately with smooth, responsive motion.",
+    purpose: "Deliver a fast, polished SaaS marketing experience demonstrating refined typography, interactive sections, and responsive UI craft.",
+    contributions: [
+      "Built the complete React + TypeScript + Vite landing page with Framer Motion scroll animations and interactive form validation.",
+      "Deployed and optimized assets on Render for fast initial load.",
+    ],
+    designDecisions: [
+      "Structured clear visual hierarchy from hero value proposition through feature sections and call-to-action flows.",
+    ],
+    architecture: [
+      { layer: "Frontend", tech: "React · TypeScript · Vite · Tailwind CSS · Framer Motion", detail: "Animated landing sections and client-side form validation." },
+    ],
+    features: [
+      "Smooth Framer Motion scroll-triggered section reveals",
+      "Conversion-focused product storytelling and interactive CTAs",
+      "Responsive layout with client-side form validation",
+    ],
+    challenges: [
+      { challenge: "Keeping scroll animations fluid across mobile and desktop screens.", solution: "Used GPU-composited transforms and viewport-once animation triggers." },
+    ],
+    techStack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Framer Motion"],
+    visualType: "screenshot",
+    previewVariant: "screenshot",
+    image: "/projects/taskly.png",
+    liveUrl: "https://taskly-landing-page.onrender.com",
+    githubUrl: "https://github.com/darrkkn1ght/taskly-landing-page",
+    accent: "#10B981",
+    highlights: ["React + TypeScript + Vite", "Framer Motion", "Live on Render"],
+  },
+  {
+    slug: "salesly",
+    index: "09",
     title: "Salesly",
     subtitle: "Admin analytics dashboard with interactive data visualization",
     tier: "archive",
@@ -570,7 +652,7 @@ export const projects: Project[] = [
   },
   {
     slug: "shopnow",
-    index: "08",
+    index: "10",
     title: "ShopNow",
     subtitle: "Mobile-first e-commerce app with Firebase integration",
     tier: "archive",
@@ -612,7 +694,7 @@ export const projects: Project[] = [
   },
   {
     slug: "habitify",
-    index: "09",
+    index: "11",
     title: "Habitify",
     subtitle: "Daily habit-tracking mobile app with progress visualization",
     tier: "archive",
@@ -652,49 +734,8 @@ export const projects: Project[] = [
     highlights: ["Offline-First AsyncStorage", "React Native", "Multi-Screen UX"],
   },
   {
-    slug: "tamberma",
-    index: "10",
-    title: "Tamberma Restaurant",
-    subtitle: "Multi-cuisine hospitality & dining web experience",
-    tier: "archive",
-    category: "Mobile & Web",
-    year: "2024",
-    role: "Frontend Developer & Designer",
-    status: "Live",
-    summary:
-      "A modern multi-cuisine restaurant website featuring animated menus, curated culinary galleries, guest testimonials, and location integration.",
-    problem: "Translating the atmosphere of a multi-cuisine dining destination into an engaging, mobile-friendly web presence.",
-    purpose: "Provide guests with effortless menu exploration, visual storytelling, and venue information.",
-    contributions: [
-      "Designed and built the responsive React + Tailwind CSS interface with Framer Motion menu animations.",
-      "Deployed and optimized imagery for fast mobile browsing.",
-    ],
-    designDecisions: [
-      "Paired atmospheric food photography with structured menu hierarchy for quick mobile scanning.",
-    ],
-    architecture: [
-      { layer: "Frontend", tech: "React · Tailwind CSS · Framer Motion", detail: "Animated menu sections, gallery, and venue details." },
-    ],
-    features: [
-      "Animated multi-cuisine menu showcase",
-      "Curated image galleries and guest testimonials",
-      "Responsive layout with location integration",
-    ],
-    challenges: [
-      { challenge: "Balancing rich food photography with smooth scroll performance.", solution: "Used lightweight Framer Motion viewport triggers and responsive layout sizing." },
-    ],
-    techStack: ["React", "Tailwind CSS", "Framer Motion"],
-    visualType: "screenshot",
-    previewVariant: "screenshot",
-    image: "/projects/tamberma-restaurant.png",
-    liveUrl: "https://tamberma-restaurant.onrender.com",
-    githubUrl: "https://github.com/darrkkn1ght/tamberma-restaurant",
-    accent: "#F43F5E",
-    highlights: ["Hospitality UX", "Framer Motion", "Live on Render"],
-  },
-  {
     slug: "haven-word",
-    index: "11",
+    index: "12",
     title: "Haven Word Church",
     subtitle: "Community church web platform for sermons & events",
     tier: "archive",

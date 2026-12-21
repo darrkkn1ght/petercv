@@ -3,12 +3,13 @@ import KineticHero from '@/components/KineticHero';
 import KineticMarquee from '@/components/KineticMarquee';
 import FlagshipCinema from '@/components/FlagshipCinema';
 import HorizontalShowcase from '@/components/HorizontalShowcase';
+import LiveAppsShowcase from '@/components/LiveAppsShowcase';
 import ArchitectureExplorer from '@/components/ArchitectureExplorer';
 import Reveal from '@/components/Reveal';
 import MagneticButton from '@/components/MagneticButton';
 import CopyEmailButton from '@/components/CopyEmailButton';
 import { capabilities, timeline } from '@/data/site';
-import { flagshipProjects, featuredProjects, projects } from '@/data/projects';
+import { flagshipProjects, featuredProjects, archiveProjects, projects } from '@/data/projects';
 
 export default function HomePage() {
   return (
@@ -22,10 +23,13 @@ export default function HomePage() {
       {/* 02. Varied Art-Directed Flagship Stages (Real Screenshots + Parallax) */}
       <FlagshipCinema flagships={flagshipProjects} totalCount={projects.length} />
 
-      {/* 03. Sticky Scroll-Driven Horizontal Gallery (MoneySender & HyperFlow, TGSCOUT, PluggSpace, El Jaf's) */}
+      {/* 03. Sticky Scroll-Driven Horizontal Gallery (MoneySender & HyperFlow, El Jaf's) */}
       <HorizontalShowcase projects={featuredProjects} />
 
-      {/* 04. Signature Interactive Systems & Product Topology Explorer */}
+      {/* 04. Live Deployed Web & Mobile Apps (Tamberma, Taskly, Salesly, ShopNow, Habitify, Haven Word) */}
+      <LiveAppsShowcase projects={archiveProjects} />
+
+      {/* 05. Signature Interactive Systems & Product Topology Explorer */}
       <ArchitectureExplorer />
 
       {/* 05. Engineering Capabilities — Grounded in Shipped Work */}
