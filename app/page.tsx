@@ -5,6 +5,8 @@ import FlagshipCinema from '@/components/FlagshipCinema';
 import HorizontalShowcase from '@/components/HorizontalShowcase';
 import LiveAppsShowcase from '@/components/LiveAppsShowcase';
 import ArchitectureExplorer from '@/components/ArchitectureExplorer';
+import ChapterBridge from '@/components/ChapterBridge';
+import ChapterRail from '@/components/ChapterRail';
 import Reveal from '@/components/Reveal';
 import MagneticButton from '@/components/MagneticButton';
 import CopyEmailButton from '@/components/CopyEmailButton';
@@ -14,23 +16,38 @@ import { flagshipProjects, featuredProjects, archiveProjects, projects } from '@
 export default function HomePage() {
   return (
     <main className="relative">
+      {/* Desktop Interactive Right-Edge Chapter Spine */}
+      <ChapterRail />
+
       {/* 01. Kinetic Scroll-Reactive Hero */}
-      <KineticHero />
+      <div id="hero">
+        <KineticHero />
+      </div>
 
       {/* Discipline Kinetic Marquee */}
       <KineticMarquee />
 
-      {/* 02. Varied Art-Directed Flagship Stages (Real Screenshots + Parallax) */}
+      {/* 02. Varied Art-Directed Flagship Stages (Real Screenshots + Chapter Bridges) */}
       <FlagshipCinema flagships={flagshipProjects} totalCount={projects.length} />
 
-      {/* 03. Sticky Scroll-Driven Horizontal Gallery (MoneySender & HyperFlow, El Jaf's) */}
-      <HorizontalShowcase projects={featuredProjects} />
+      {/* 03. Sticky Scroll-Driven Horizontal Gallery */}
+      <div id="systems">
+        <HorizontalShowcase projects={featuredProjects} />
+      </div>
 
-      {/* 04. Live Deployed Web & Mobile Apps (Tamberma, Taskly, Salesly, ShopNow, Habitify, Haven Word) */}
-      <LiveAppsShowcase projects={archiveProjects} />
+      <ChapterBridge fromBg="#060608" toBg="#F3F3EF" label="Live Deployed Apps" />
+
+      {/* 04. Live Deployed Web & Mobile Apps */}
+      <div id="live-apps">
+        <LiveAppsShowcase projects={archiveProjects} />
+      </div>
+
+      <ChapterBridge fromBg="#F3F3EF" toBg="#0B0B0E" label="Systems Topology" flip />
 
       {/* 05. Signature Interactive Systems & Product Topology Explorer */}
-      <ArchitectureExplorer />
+      <div id="architecture">
+        <ArchitectureExplorer />
+      </div>
 
       {/* 05. Core Capabilities — Tight 2x2 Studio Pillars */}
       <section className="relative z-20 mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-28">
@@ -172,7 +189,7 @@ export default function HomePage() {
       </section>
 
       {/* 07. High-Contrast Closing Collaboration Stage */}
-      <section className="relative z-20 mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
+      <section id="contact-cta" className="relative z-20 mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
         <Reveal>
           <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[#0B0B0E] p-8 text-[#F4F3EF] sm:p-14 md:p-16 shadow-2xl">
             <div

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { Project } from '@/data/projects';
 import DeviceMockupStage, { MockupScreen } from './DeviceMockupStage';
+import ChapterBridge from './ChapterBridge';
 import Reveal from './Reveal';
 import MagneticButton from './MagneticButton';
 
@@ -85,6 +86,10 @@ export default function FlagshipCinema({ flagships, totalCount }: FlagshipCinema
       <div>
         {flagships.map((project, idx) => {
           const isLightChapter = idx % 2 === 1;
+          const nextProject = flagships[idx + 1];
+          const nextIsLight = (idx + 1) % 2 === 1;
+          const currentBg = isLightChapter ? '#F3F3EF' : '#09090D';
+          const nextBg = nextIsLight ? '#F3F3EF' : '#09090D';
           const media = flagshipScreensMap[project.slug] ?? {
             screens: [
               {
@@ -97,14 +102,14 @@ export default function FlagshipCinema({ flagships, totalCount }: FlagshipCinema
           };
 
           return (
-            <article
-              key={project.slug}
-              className={`relative overflow-hidden py-20 sm:py-28 transition-colors ${
-                isLightChapter
-                  ? 'bg-[#F3F3EF] text-[#0A0A0C]'
-                  : 'bg-[#09090D] text-[#F5F5F2] border-y border-white/[0.06]'
-              }`}
-            >
+            <div key={project.slug}>
+              <article
+                className={`relative overflow-hidden py-20 sm:py-28 transition-colors ${
+                  isLightChapter
+                    ? 'bg-[#F3F3EF] text-[#0A0A0C]'
+                    : 'bg-[#09090D] text-[#F5F5F2]'
+                }`}
+              >
               {/* Towering Monumental Poster Numeral in Background */}
               <div
                 aria-hidden="true"
@@ -197,7 +202,17 @@ export default function FlagshipCinema({ flagships, totalCount }: FlagshipCinema
                   />
                 </Reveal>
               </div>
-            </article>
+              </article>
+
+              {nextProject && (
+                <ChapterBridge
+                  fromBg={currentBg}
+                  toBg={nextBg}
+                  label={`${project.index} → ${nextProject.index}`}
+                  flip={idx % 2 === 1}
+                />
+              )}
+            </div>
           );
         })}
       </div>
