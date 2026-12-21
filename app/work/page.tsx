@@ -64,18 +64,17 @@ export default function WorkPage() {
     <main className="mx-auto max-w-6xl px-5 pt-28 pb-24 sm:px-8 sm:pt-36 sm:pb-32">
       {/* Editorial Header */}
       <header className="border-b border-[var(--border)] pb-10">
-        <p className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[var(--accent)]">
-          Selected Archive · {projects.length} Projects
+        <p className="text-sm font-semibold text-[var(--accent)]">
+          Selected Archive
         </p>
-        <div className="mt-3 grid gap-6 lg:grid-cols-12 lg:items-end">
-          <h1 className="lg:col-span-7 font-serif-display text-5xl leading-[0.98] text-[var(--ink)] sm:text-6xl md:text-7xl">
+        <div className="mt-2 grid gap-6 lg:grid-cols-12 lg:items-end">
+          <h1 className="lg:col-span-7 font-display text-5xl leading-[0.95] text-[var(--ink)] sm:text-6xl md:text-7xl">
             Work &amp;{' '}
-            <span className="italic text-[var(--ink-muted)]">Case Studies.</span>
+            <span className="text-[var(--ink-muted)]">Projects</span>
+            <span className="text-[var(--accent)]">.</span>
           </h1>
           <p className="lg:col-span-5 text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
-            A curated catalog spanning SaaS studios, healthcare clinical systems,
-            distributed commerce architectures, automation suites, and earlier web
-            &amp; mobile products.
+            Products across SaaS, healthcare, event tech, commerce, and mobile.
           </p>
         </div>
       </header>
@@ -86,8 +85,8 @@ export default function WorkPage() {
         className="sticky top-16 z-30 -mx-5 border-b border-[var(--border)] bg-[var(--bg)]/90 px-5 py-4 backdrop-blur-md sm:-mx-8 sm:px-8"
       >
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          {/* Category Pills */}
-          <div className="flex flex-wrap gap-1.5">
+          {/* Category Pills — Clean Modern Sans */}
+          <div className="flex flex-wrap gap-2">
             {projectCategories.map((category) => {
               const active = selectedCategory === category;
               return (
@@ -95,10 +94,10 @@ export default function WorkPage() {
                   key={category}
                   type="button"
                   onClick={() => setSelectedCategory(category)}
-                  className={`rounded-full px-3.5 py-1.5 font-mono-tech text-[11px] transition-colors cursor-pointer ${
+                  className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                     active
-                      ? 'bg-[var(--ink)] text-[var(--bg)] font-medium'
-                      : 'border border-[var(--border)] bg-[var(--surface)]/60 text-[var(--ink-muted)] hover:border-[var(--border-strong)] hover:text-[var(--ink)]'
+                      ? 'bg-[var(--accent)] text-white'
+                      : 'border border-[var(--border)] bg-[var(--surface)]/70 text-[var(--ink-muted)] hover:border-[var(--border-strong)] hover:text-[var(--ink)]'
                   }`}
                 >
                   {category}
@@ -126,38 +125,38 @@ export default function WorkPage() {
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search stack or project..."
+                placeholder="Search projects..."
                 aria-label="Search projects"
                 className="w-full rounded-full border border-[var(--border)] bg-[var(--surface)] py-1.5 pl-9 pr-3 text-xs text-[var(--ink)] placeholder:text-[var(--ink-subtle)] focus:border-[var(--accent)] focus:outline-none"
               />
             </div>
 
             <div
-              className="inline-flex rounded-full border border-[var(--border)] bg-[var(--surface)] p-0.5 font-mono-tech text-[11px]"
+              className="inline-flex rounded-full border border-[var(--border)] bg-[var(--surface)] p-0.5 text-xs font-medium"
               role="group"
               aria-label="View mode"
             >
               <button
                 type="button"
                 onClick={() => setViewMode('editorial')}
-                className={`rounded-full px-3 py-1 transition-colors cursor-pointer ${
+                className={`rounded-full px-3.5 py-1 transition-colors cursor-pointer ${
                   viewMode === 'editorial'
                     ? 'bg-[var(--ink)] text-[var(--bg)]'
                     : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
                 }`}
               >
-                Editorial
+                Visual
               </button>
               <button
                 type="button"
                 onClick={() => setViewMode('index')}
-                className={`rounded-full px-3 py-1 transition-colors cursor-pointer ${
+                className={`rounded-full px-3.5 py-1 transition-colors cursor-pointer ${
                   viewMode === 'index'
                     ? 'bg-[var(--ink)] text-[var(--bg)]'
                     : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
                 }`}
               >
-                Index
+                List
               </button>
             </div>
           </div>
@@ -260,12 +259,9 @@ export default function WorkPage() {
           {flagships.length > 0 && (
             <section className="space-y-12">
               <div className="flex items-baseline justify-between border-b border-[var(--border)] pb-4">
-                <h2 className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[var(--accent)]">
-                  Flagship Case Studies ({flagships.length})
+                <h2 className="text-sm font-bold uppercase tracking-wider text-[var(--accent)]">
+                  Flagship Work
                 </h2>
-                <span className="font-mono-tech text-[11px] text-[var(--ink-subtle)]">
-                  Full Architecture &amp; Engineering Breakdown
-                </span>
               </div>
 
               <div className="space-y-16">

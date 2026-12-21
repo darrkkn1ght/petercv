@@ -53,27 +53,26 @@ export default function FlagshipCinema({ flagships, totalCount }: FlagshipCinema
   return (
     <section id="selected-work" className="relative z-10">
       {/* Chapter Intro */}
-      <div className="bg-[#060608] text-[#F5F5F2] pt-24 pb-16 sm:pt-32 sm:pb-20">
+      <div className="bg-[#060608] text-[#F5F5F2] pt-24 pb-14 sm:pt-32 sm:pb-16">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <Reveal>
             <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-8 md:flex-row md:items-end">
-              <div className="space-y-3">
-                <p className="font-mono-tech text-xs uppercase tracking-[0.24em] text-[#FF4D1C]">
-                  01 / Flagship Case Studies
+              <div className="space-y-2">
+                <p className="text-sm font-semibold text-[#FF4D1C]">
+                  Selected Work
                 </p>
                 <h2 className="font-display text-4xl leading-[0.94] text-white sm:text-6xl md:text-7xl">
                   BUILT TO{' '}
-                  <span className="text-white/40">COMMAND</span>
-                  <br />
-                  ATTENTION<span className="text-[#FF4D1C]">.</span>
+                  <span className="text-white/40">STAND OUT</span>
+                  <span className="text-[#FF4D1C]">.</span>
                 </h2>
               </div>
               <MagneticButton>
                 <Link
                   href="/work"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 font-mono-tech text-xs uppercase tracking-[0.16em] text-white transition-colors hover:border-[#FF4D1C] hover:bg-[#FF4D1C]"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-xs font-semibold text-white transition-colors hover:border-[#FF4D1C] hover:bg-[#FF4D1C]"
                 >
-                  <span>All {totalCount} Projects</span>
+                  <span>View all {totalCount} projects</span>
                   <span>→</span>
                 </Link>
               </MagneticButton>
@@ -85,7 +84,6 @@ export default function FlagshipCinema({ flagships, totalCount }: FlagshipCinema
       {/* Alternating Dark / Light Contrasting Chapters */}
       <div>
         {flagships.map((project, idx) => {
-          // Chapter 2 (Healthitude) & Chapter 4 contrast cleanly between Pitch Black & Crisp Gallery Light!
           const isLightChapter = idx % 2 === 1;
           const media = flagshipScreensMap[project.slug] ?? {
             screens: [
@@ -101,7 +99,7 @@ export default function FlagshipCinema({ flagships, totalCount }: FlagshipCinema
           return (
             <article
               key={project.slug}
-              className={`relative overflow-hidden py-24 sm:py-32 transition-colors ${
+              className={`relative overflow-hidden py-20 sm:py-28 transition-colors ${
                 isLightChapter
                   ? 'bg-[#F3F3EF] text-[#0A0A0C]'
                   : 'bg-[#09090D] text-[#F5F5F2] border-y border-white/[0.06]'
@@ -110,31 +108,35 @@ export default function FlagshipCinema({ flagships, totalCount }: FlagshipCinema
               {/* Towering Monumental Poster Numeral in Background */}
               <div
                 aria-hidden="true"
-                className={`pointer-events-none absolute -top-6 right-4 sm:right-10 font-poster text-[11rem] sm:text-[18rem] leading-none select-none ${
+                className={`pointer-events-none absolute -top-6 right-4 sm:right-10 font-poster text-[10rem] sm:text-[17rem] leading-none select-none ${
                   isLightChapter ? 'text-outline-light' : 'text-outline-dark'
                 }`}
               >
                 {project.index}
               </div>
 
-              <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8 space-y-12">
-                {/* Editorial Top Spread */}
+              <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8 space-y-10">
+                {/* Clean, Concise Top Header — Let the Product Visual Lead */}
                 <Reveal>
-                  <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-                    <div className="lg:col-span-7 space-y-4">
-                      <div className="flex flex-wrap items-center gap-3 font-mono-tech text-xs uppercase tracking-[0.2em]">
-                        <span className="font-bold text-[#FF4D1C]">{project.index}</span>
-                        <span className={isLightChapter ? 'text-black/30' : 'text-white/30'}>/</span>
-                        <span className={isLightChapter ? 'text-black/65' : 'text-white/65'}>
-                          {project.category}
-                        </span>
+                  <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+                    <div className="lg:col-span-7 space-y-3">
+                      <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
+                        <span className="text-[#FF4D1C]">{project.category}</span>
                         <span className={isLightChapter ? 'text-black/30' : 'text-white/30'}>·</span>
-                        <span className={isLightChapter ? 'text-black/50' : 'text-white/50'}>
+                        <span className={isLightChapter ? 'text-black/55' : 'text-white/55'}>
                           {project.year}
                         </span>
+                        {project.collaborationNote && (
+                          <>
+                            <span className={isLightChapter ? 'text-black/30' : 'text-white/30'}>·</span>
+                            <span className={isLightChapter ? 'text-black/60' : 'text-white/60'}>
+                              Collaborative Build
+                            </span>
+                          </>
+                        )}
                       </div>
 
-                      <h3 className="font-display text-4xl leading-[0.94] sm:text-6xl">
+                      <h3 className="font-display text-4xl leading-[0.95] sm:text-6xl">
                         <Link
                           href={`/work/${project.slug}`}
                           className="hover:text-[#FF4D1C] transition-colors"
@@ -144,78 +146,46 @@ export default function FlagshipCinema({ flagships, totalCount }: FlagshipCinema
                       </h3>
 
                       <p
-                        className={`max-w-2xl text-base leading-relaxed sm:text-lg ${
+                        className={`max-w-xl text-base leading-relaxed sm:text-lg ${
                           isLightChapter ? 'text-black/70' : 'text-white/70'
                         }`}
                       >
-                        {project.summary}
+                        {project.subtitle}.
                       </p>
-
-                      {project.collaborationNote && (
-                        <p
-                          className={`inline-block rounded-xl px-4 py-2.5 text-xs ${
-                            isLightChapter
-                              ? 'border border-black/10 bg-black/[0.04] text-black/75'
-                              : 'border border-white/10 bg-white/[0.04] text-white/75'
-                          }`}
-                        >
-                          <span className="font-mono-tech font-bold uppercase tracking-wider text-[#FF4D1C]">
-                            Collaborative ·{' '}
-                          </span>
-                          {project.role}
-                        </p>
-                      )}
                     </div>
 
-                    <div className="lg:col-span-5 flex flex-col gap-4 lg:items-end">
-                      <div className="flex flex-wrap gap-1.5 lg:justify-end">
-                        {project.techStack.slice(0, 5).map((t) => (
-                          <span
-                            key={t}
-                            className={`rounded-full px-3 py-1 font-mono-tech text-[11px] ${
-                              isLightChapter
-                                ? 'border border-black/15 bg-white text-black/75'
-                                : 'border border-white/15 bg-white/[0.05] text-white/75'
-                            }`}
-                          >
-                            {t}
-                          </span>
-                        ))}
-                      </div>
+                    <div className="lg:col-span-5 flex flex-wrap items-center gap-3 lg:justify-end">
+                      <MagneticButton>
+                        <Link
+                          href={`/work/${project.slug}`}
+                          data-cursor="OPEN CASE STUDY ↗"
+                          className="inline-flex items-center gap-2 rounded-full bg-[#FF4D1C] px-6 py-3 text-xs font-bold text-white shadow-[0_10px_28px_rgba(255,77,28,0.35)] transition-transform hover:-translate-y-0.5"
+                        >
+                          <span>Explore Project</span>
+                          <span>→</span>
+                        </Link>
+                      </MagneticButton>
 
-                      <div className="flex flex-wrap items-center gap-3">
-                        <MagneticButton>
-                          <Link
-                            href={`/work/${project.slug}`}
-                            data-cursor="OPEN CASE STUDY ↗"
-                            className="inline-flex items-center gap-2 rounded-full bg-[#FF4D1C] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-[0_10px_28px_rgba(255,77,28,0.35)] transition-transform hover:-translate-y-0.5"
-                          >
-                            <span>Read Case Study</span>
-                            <span>→</span>
-                          </Link>
-                        </MagneticButton>
-
-                        {project.liveUrl && (
-                          <a
-                            href={project.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={`rounded-full px-5 py-3 font-mono-tech text-xs uppercase tracking-wider transition-colors ${
-                              isLightChapter
-                                ? 'border border-black/20 text-black hover:border-[#FF4D1C] hover:text-[#FF4D1C]'
-                                : 'border border-white/20 text-white hover:border-[#FF4D1C] hover:text-[#FF4D1C]'
-                            }`}
-                          >
-                            Live Site ↗
-                          </a>
-                        )}
-                      </div>
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`rounded-full px-5 py-3 text-xs font-semibold transition-colors ${
+                            isLightChapter
+                              ? 'border border-black/20 text-black hover:border-[#FF4D1C] hover:text-[#FF4D1C]'
+                              : 'border border-white/20 text-white hover:border-[#FF4D1C] hover:text-[#FF4D1C]'
+                          }`}
+                        >
+                          Live Site ↗
+                        </a>
+                      )}
                     </div>
                   </div>
                 </Reveal>
 
                 {/* Standalone Floating Desktop + Mobile Interactive Device Mockup Stage */}
-                <Reveal delay={0.08}>
+                <Reveal delay={0.06}>
                   <DeviceMockupStage
                     title={project.title}
                     slug={project.slug}

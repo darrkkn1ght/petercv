@@ -45,42 +45,36 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
   return (
     <main className="mx-auto max-w-5xl px-5 pt-28 pb-24 sm:px-8 sm:pt-36 sm:pb-32">
-      {/* Back breadcrumb */}
-      <div className="mb-10 flex items-center justify-between font-mono-tech text-xs text-[var(--ink-muted)]">
+      {/* Back breadcrumb — clean modern sans */}
+      <div className="mb-10 flex items-center justify-between text-xs font-medium text-[var(--ink-muted)]">
         <Link
           href="/work"
           className="inline-flex items-center gap-2 hover:text-[var(--ink)] transition-colors"
         >
           <span>←</span>
-          <span>Back to Work Directory</span>
+          <span>All Projects</span>
         </Link>
         <span>
-          Case Study {project.index} / {String(projects.length).padStart(2, '0')}
+          {project.index} / {String(projects.length).padStart(2, '0')}
         </span>
       </div>
 
-      {/* 01. Editorial Introduction */}
-      <header className="space-y-6 border-b border-[var(--border)] pb-10">
-        <div className="flex flex-wrap items-center gap-3 font-mono-tech text-xs uppercase tracking-[0.16em]">
+      {/* 01. Clean Introduction */}
+      <header className="space-y-5 border-b border-[var(--border)] pb-10">
+        <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
           <span className="text-[var(--accent)]">{project.category}</span>
           <span className="text-[var(--ink-subtle)]">·</span>
           <span className="text-[var(--ink-muted)]">{project.year}</span>
           <span className="text-[var(--ink-subtle)]">·</span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] px-2.5 py-0.5 text-[10px] text-[var(--ink)]">
-            <span
-              className="h-1.5 w-1.5 rounded-full"
-              style={{ backgroundColor: project.accent }}
-            />
-            {project.status}
-          </span>
+          <span className="text-[var(--ink-muted)]">{project.role}</span>
         </div>
 
-        <h1 className="font-serif-display text-5xl leading-[0.96] text-[var(--ink)] sm:text-6xl md:text-7xl">
+        <h1 className="font-display text-4xl leading-[0.96] text-[var(--ink)] sm:text-6xl md:text-7xl">
           {project.title}
         </h1>
 
-        <p className="max-w-3xl text-lg leading-relaxed text-[var(--ink-muted)] sm:text-xl">
-          {project.subtitle} — {project.summary}
+        <p className="max-w-2xl text-lg leading-relaxed text-[var(--ink-muted)]">
+          {project.subtitle}.
         </p>
 
         {/* Action Links */}
@@ -90,7 +84,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--ink)] px-6 py-3 text-sm font-semibold text-[var(--bg)] transition-transform hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-bold text-white transition-transform hover:-translate-y-0.5"
             >
               <span>Visit Live Project</span>
               <span>↗</span>
@@ -101,47 +95,19 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-6 py-3 text-sm font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-6 py-3 text-sm font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
-              <span>View Repository</span>
+              <span>View Code</span>
               <span>↗</span>
             </a>
           )}
         </div>
       </header>
 
-      {/* Metadata Strip */}
-      <section className="grid gap-6 border-b border-[var(--border)] py-7 sm:grid-cols-3">
-        <div>
-          <div className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[var(--ink-subtle)]">
-            Role
-          </div>
-          <div className="mt-1 text-sm font-medium text-[var(--ink)]">{project.role}</div>
-        </div>
-        <div>
-          <div className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[var(--ink-subtle)]">
-            Key Highlights
-          </div>
-          <div className="mt-1 text-sm text-[var(--ink-muted)]">
-            {project.highlights.join(' · ')}
-          </div>
-        </div>
-        <div>
-          <div className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[var(--ink-subtle)]">
-            Primary Stack
-          </div>
-          <div className="mt-1 font-mono-tech text-xs text-[var(--ink-muted)]">
-            {project.techStack.slice(0, 4).join(', ')}
-          </div>
-        </div>
-      </section>
-
-      {/* Collaborative Attribution Callout */}
+      {/* Collaborative Attribution Callout (Concise) */}
       {project.collaborationNote && (
-        <div className="mt-8 rounded-2xl border border-[var(--border-strong)] bg-[var(--surface)] p-5 text-sm leading-relaxed text-[var(--ink-muted)]">
-          <div className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[var(--accent)] mb-1.5">
-            Collaboration &amp; Attribution Note
-          </div>
+        <div className="mt-8 rounded-2xl border border-[var(--border)] bg-[var(--surface)]/70 px-5 py-4 text-sm leading-relaxed text-[var(--ink-muted)]">
+          <span className="font-semibold text-[var(--accent)]">Collaborative Project — </span>
           {project.collaborationNote}
         </div>
       )}

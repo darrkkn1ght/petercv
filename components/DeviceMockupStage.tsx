@@ -166,9 +166,9 @@ export default function DeviceMockupStage({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveId(screen.id)}
-                  className={`rounded-full px-3.5 py-1.5 font-mono-tech text-[11px] uppercase tracking-wider transition-all cursor-pointer ${
+                  className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                     active
-                      ? 'bg-[#FF4D1C] text-white font-semibold shadow-md'
+                      ? 'bg-[#FF4D1C] text-white shadow-md'
                       : darkBackdrop
                         ? 'text-white/65 hover:text-white'
                         : 'text-black/65 hover:text-black'
