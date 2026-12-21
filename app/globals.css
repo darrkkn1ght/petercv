@@ -45,6 +45,20 @@
     overflow-x: clip;
   }
 
+  /* Synchronous pre-hydration cinema shield — guarantees zero flash of landing page */
+  #ap-intro-shield {
+    display: none;
+  }
+
+  html[data-intro="active"] #ap-intro-shield {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 125;
+    background-color: #060608;
+    pointer-events: all;
+  }
+
   body {
     background-color: var(--bg);
     color: var(--ink);

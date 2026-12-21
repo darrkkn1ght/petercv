@@ -13,20 +13,30 @@ export default function EditorialEntrance() {
   const [phase, setPhase] = useState<'hidden' | 'monogram' | 'wordmark' | 'split'>('hidden');
 
   useEffect(() => {
-    const seen = sessionStorage.getItem('ap-cinema-entrance-v4');
-    if (seen) return;
+    const seen = sessionStorage.getItem('ap-cinema-entrance-v5');
+    if (seen) {
+      document.documentElement.removeAttribute('data-intro');
+      return;
+    }
 
-    sessionStorage.setItem('ap-cinema-entrance-v4', '1');
+    sessionStorage.setItem('ap-cinema-entrance-v5', '1');
     setPhase('monogram');
+
+    // Remove pre-paint shield right after React renders our shutters at z-[130]
+    const shieldCleanup = requestAnimationFrame(() => {
+      document.documentElement.removeAttribute('data-intro');
+    });
 
     const t1 = setTimeout(() => setPhase('wordmark'), 1700);
     const t2 = setTimeout(() => setPhase('split'), 3200);
     const t3 = setTimeout(() => setPhase('hidden'), 4200);
 
     return () => {
+      cancelAnimationFrame(shieldCleanup);
       clearTimeout(t1);
       clearTimeout(t2);
       clearTimeout(t3);
+      document.documentElement.removeAttribute('data-intro');
     };
   }, []);
 

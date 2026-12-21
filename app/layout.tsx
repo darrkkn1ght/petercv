@@ -79,6 +79,9 @@ const themeInitScript = `
     var saved = localStorage.getItem('ap-theme');
     var theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
     document.documentElement.setAttribute('data-theme', theme);
+    if (!sessionStorage.getItem('ap-cinema-entrance-v5')) {
+      document.documentElement.setAttribute('data-intro', 'active');
+    }
   } catch (e) {
     document.documentElement.setAttribute('data-theme', 'dark');
   }
@@ -98,6 +101,7 @@ export default function RootLayout({
       <body
         className={`${syne.variable} ${bigShoulders.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} min-h-screen flex flex-col antialiased`}
       >
+        <div id="ap-intro-shield" aria-hidden="true" />
         <ThemeProvider>
           <EditorialEntrance />
           <ScrollProgress />
