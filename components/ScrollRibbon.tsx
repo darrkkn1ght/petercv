@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useScroll, useSpring } from 'framer-motion';
+import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 
 /**
  * Full-document organic thick Electric Signal Vermilion (#FF4D1C) ribbon.
@@ -11,9 +11,12 @@ import { motion, useScroll, useSpring } from 'framer-motion';
  */
 export default function ScrollRibbon() {
   const { scrollYProgress } = useScroll();
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 85,
-    damping: 24,
+  // Offset slightly ahead so the glowing tip draws right through the middle of the viewport
+  const leadProgress = useTransform(scrollYProgress, [0, 0.94], [0.08, 1]);
+  const smoothProgress = useSpring(leadProgress, {
+    stiffness: 340,
+    damping: 34,
+    mass: 0.2,
     restDelta: 0.001,
   });
 
