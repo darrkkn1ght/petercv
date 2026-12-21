@@ -3,99 +3,182 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
+/**
+ * Dramatic 3-beat cinematic entrance (~2.3s total, tap anywhere to skip):
+ * Beat 1 (0.0s–0.85s): Weighted 3D spinning `AP.` monogram inside an orbital Vermilion ring.
+ * Beat 2 (0.85s–1.65s): Full `ADEWALE PETER.` kinetic reveal + Vermilion light slash.
+ * Beat 3 (1.65s–2.35s): Split-shutter cinema doors sweep open (top up, bottom down) unveiling the Hero.
+ */
 export default function EditorialEntrance() {
-  const [visible, setVisible] = useState(false);
-  const [progress, setProgress] = useState(0);
+  const [phase, setPhase] = useState<'hidden' | 'monogram' | 'wordmark' | 'split'>('hidden');
 
   useEffect(() => {
-    const seen = sessionStorage.getItem('ap-kinetic-entrance-v2');
+    const seen = sessionStorage.getItem('ap-cinema-entrance-v3');
     if (seen) return;
 
-    setVisible(true);
-    sessionStorage.setItem('ap-kinetic-entrance-v2', '1');
+    sessionStorage.setItem('ap-cinema-entrance-v3', '1');
+    setPhase('monogram');
 
-    const start = performance.now();
-    const duration = 900;
-    let raf = 0;
+    const t1 = setTimeout(() => setPhase('wordmark'), 900);
+    const t2 = setTimeout(() => setPhase('split'), 1750);
+    const t3 = setTimeout(() => setPhase('hidden'), 2550);
 
-    const tick = (now: number) => {
-      const elapsed = now - start;
-      const pct = Math.min(100, Math.round((elapsed / duration) * 100));
-      setProgress(pct);
-      if (pct < 100) {
-        raf = requestAnimationFrame(tick);
-      } else {
-        setTimeout(() => setVisible(false), 240);
-      }
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+      clearTimeout(t3);
     };
-
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
   }, []);
 
+  if (phase === 'hidden') return null;
+
+  const isSplitting = phase === 'split';
+
   return (
-    <AnimatePresence>
-      {visible && (
-        <motion.div
-          key="kinetic-entrance"
-          initial={{ y: 0 }}
-          exit={{
-            y: '-100%',
-            transition: { duration: 0.72, ease: [0.76, 0, 0.24, 1] },
-          }}
-          onClick={() => setVisible(false)}
-          className="no-print fixed inset-0 z-[120] flex cursor-pointer flex-col justify-between bg-[#060608] px-6 py-8 text-[#F5F5F2] sm:px-12 sm:py-10"
-          aria-label="Intro sequence — tap to enter"
-        >
-          {/* Top Bar */}
-          <div className="flex items-center justify-between font-mono-tech text-[10px] uppercase tracking-[0.24em] text-white/45">
-            <span>AP. · STUDIO</span>
-            <span className="text-[#FF4D1C]">● LOADING EXPERIENCE</span>
-          </div>
+    <div
+      onClick={() => setPhase('hidden')}
+      aria-label="Intro sequence — tap to skip"
+      className="no-print fixed inset-0 z-[130] cursor-pointer overflow-hidden select-none"
+    >
+      {/* Top Cinema Shutter */}
+      <motion.div
+        initial={{ y: 0 }}
+        animate={{ y: isSplitting ? '-100%' : 0 }}
+        transition={{ duration: 0.72, ease: [0.76, 0, 0.24, 1] }}
+        className="absolute inset-x-0 top-0 h-1/2 bg-[#060608] border-b border-[#FF4D1C]/35"
+      />
 
-          {/* Center Monumental Typography */}
-          <div className="mx-auto text-center space-y-2">
-            <div className="overflow-hidden">
-              <motion.p
-                initial={{ y: '100%' }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                className="font-mono-tech text-[11px] uppercase tracking-[0.3em] text-[#FF4D1C]"
-              >
-                Full-Stack Product Engineer
-              </motion.p>
-            </div>
-            <div className="overflow-hidden">
-              <motion.h1
-                initial={{ y: '100%' }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.6, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-                className="font-poster text-[clamp(4.2rem,15vw,11rem)] leading-[0.86] text-white"
-              >
-                ADEWALE PETER
-              </motion.h1>
-            </div>
-          </div>
+      {/* Bottom Cinema Shutter */}
+      <motion.div
+        initial={{ y: 0 }}
+        animate={{ y: isSplitting ? '100%' : 0 }}
+        transition={{ duration: 0.72, ease: [0.76, 0, 0.24, 1] }}
+        className="absolute inset-x-0 bottom-0 h-1/2 bg-[#060608] border-t border-[#FF4D1C]/35"
+      />
 
-          {/* Bottom High-Voltage Vermilion Progress */}
-          <div className="space-y-3">
-            <div className="flex items-end justify-between">
-              <span className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-white/40">
-                Tap anywhere to skip
-              </span>
-              <span className="font-poster text-5xl sm:text-6xl leading-none tabular-nums text-[#FF4D1C]">
-                {String(progress).padStart(2, '0')}
-              </span>
-            </div>
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
-              <div
-                className="h-full rounded-full bg-[#FF4D1C] shadow-[0_0_20px_rgba(255,77,28,0.8)] transition-all duration-75"
-                style={{ width: `${progress}%` }}
-              />
-            </div>
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+      {/* Center Electric Signal Vermilion Split Flash */}
+      <motion.div
+        initial={{ scaleX: 0, opacity: 0 }}
+        animate={
+          phase === 'wordmark'
+            ? { scaleX: 1, opacity: 0.9 }
+            : isSplitting
+              ? { scaleX: 1.2, opacity: 0 }
+              : { scaleX: 0, opacity: 0 }
+        }
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        className="pointer-events-none absolute top-1/2 left-0 right-0 z-10 h-[2px] -translate-y-1/2 bg-gradient-to-r from-transparent via-[#FF4D1C] to-transparent shadow-[0_0_24px_rgba(255,77,28,0.95)]"
+      />
+
+      {/* Center Stage Content */}
+      <motion.div
+        animate={{ opacity: isSplitting ? 0 : 1, scale: isSplitting ? 1.06 : 1 }}
+        transition={{ duration: 0.32, ease: 'easeOut' }}
+        className="relative z-20 flex h-full w-full flex-col items-center justify-center px-6"
+      >
+        {/* Subtle Ambient Vermilion Glow */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute h-64 w-64 rounded-full bg-[#FF4D1C] opacity-20 blur-[100px]"
+        />
+
+        <AnimatePresence mode="wait">
+          {phase === 'monogram' && (
+            <motion.div
+              key="beat-monogram"
+              initial={{ opacity: 0, scale: 0.65 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 1.35, filter: 'blur(8px)' }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="relative flex items-center justify-center"
+              style={{ perspective: '900px' }}
+            >
+              {/* Outer Spinning Orbital Ring */}
+              <motion.svg
+                width="176"
+                height="176"
+                viewBox="0 0 176 176"
+                initial={{ rotate: 0 }}
+                animate={{ rotate: 360 }}
+                transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute"
+              >
+                <circle
+                  cx="88"
+                  cy="88"
+                  r="82"
+                  fill="none"
+                  stroke="rgba(255,255,255,0.12)"
+                  strokeWidth="1.5"
+                />
+                <circle
+                  cx="88"
+                  cy="88"
+                  r="82"
+                  fill="none"
+                  stroke="#FF4D1C"
+                  strokeWidth="3"
+                  strokeDasharray="120 400"
+                  strokeLinecap="round"
+                />
+              </motion.svg>
+
+              {/* Weighted 3D-Spinning AP. Initials */}
+              <motion.div
+                initial={{ rotateY: -220, scale: 0.7 }}
+                animate={{ rotateY: 0, scale: 1 }}
+                transition={{
+                  duration: 0.78,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="font-display text-6xl sm:text-7xl text-white tracking-tighter"
+                style={{ transformStyle: 'preserve-3d' }}
+              >
+                AP<span className="text-[#FF4D1C]">.</span>
+              </motion.div>
+            </motion.div>
+          )}
+
+          {phase === 'wordmark' && (
+            <motion.div
+              key="beat-wordmark"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              className="text-center space-y-3"
+            >
+              <div className="overflow-hidden">
+                <motion.div
+                  initial={{ y: '110%' }}
+                  animate={{ y: 0 }}
+                  transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
+                  className="font-poster text-[clamp(3.6rem,14vw,9.5rem)] leading-[0.86] text-white"
+                >
+                  ADEWALE{' '}
+                  <span className="text-white/45">PETER</span>
+                  <span className="text-[#FF4D1C]">.</span>
+                </motion.div>
+              </div>
+              <div className="overflow-hidden">
+                <motion.p
+                  initial={{ y: '100%', opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ duration: 0.42, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+                  className="text-xs sm:text-sm font-semibold uppercase tracking-[0.32em] text-[#FF4D1C]"
+                >
+                  Full-Stack Product Engineer
+                </motion.p>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Quiet bottom skip hint */}
+        <div className="absolute bottom-8 text-[11px] font-medium tracking-widest uppercase text-white/35">
+          Tap anywhere to enter
+        </div>
+      </motion.div>
+    </div>
   );
 }
