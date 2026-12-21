@@ -1,49 +1,155 @@
 @import "tailwindcss";
 
-:root {
-  --background: #020202;
-  --foreground: #ffffff;
-  --neon-blue: #00d4ff;
-  --neon-green: #39ff14;
+:root,
+[data-theme="dark"] {
+  --bg: #0a0a0b;
+  --surface: #131316;
+  --surface-elevated: #1b1b20;
+  --ink: #f4f3ef;
+  --ink-muted: #93939d;
+  --ink-subtle: #64646e;
+  --border: rgba(244, 243, 239, 0.09);
+  --border-strong: rgba(244, 243, 239, 0.2);
+  --accent: #e85d2a;
+  --accent-hover: #f26f3e;
+  --accent-soft: rgba(232, 93, 42, 0.12);
+  --emerald: #10b981;
+  --selection-bg: rgba(232, 93, 42, 0.28);
+  --grid-line: rgba(244, 243, 239, 0.035);
+  color-scheme: dark;
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: var(--font-geist-sans), 'Rajdhani', sans-serif;
-  overflow-x: hidden;
+[data-theme="light"] {
+  --bg: #f6f5f0;
+  --surface: #eceae2;
+  --surface-elevated: #ffffff;
+  --ink: #111113;
+  --ink-muted: #52525b;
+  --ink-subtle: #71717a;
+  --border: rgba(17, 17, 19, 0.1);
+  --border-strong: rgba(17, 17, 19, 0.22);
+  --accent: #c8471a;
+  --accent-hover: #b23c13;
+  --accent-soft: rgba(200, 71, 26, 0.1);
+  --emerald: #059669;
+  --selection-bg: rgba(200, 71, 26, 0.18);
+  --grid-line: rgba(17, 17, 19, 0.045);
+  color-scheme: light;
 }
 
-/* Premium smooth scrolling */
-html {
-  scroll-behavior: smooth;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--ink);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 240ms ease, color 240ms ease;
+  }
+
+  ::selection {
+    background-color: var(--selection-bg);
+    color: var(--ink);
+  }
 }
 
-/* Custom Scrollbar */
+.font-serif-display {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Subtle architectural grid background utility */
+.bg-arch-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Subtle paper/film grain overlay */
+.editorial-grain {
+  background-image: radial-gradient(var(--border) 0.75px, transparent 0.75px);
+  background-size: 16px 16px;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Custom minimal scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #020202;
+  background: var(--bg);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #222;
-  border-radius: 4px;
+  background: var(--border-strong);
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #00d4ff;
+  background: var(--accent);
 }
 
-/* Utilities */
-.text-glow {
-  text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+/* Respect reduced motion on scroll behavior */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
-.glass-panel {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+/* Print styles for /resume */
+@media print {
+  @page {
+    margin: 14mm;
+    size: A4;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111113 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-reset {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+  }
 }

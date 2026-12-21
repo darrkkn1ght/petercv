@@ -1,3 +1,0 @@
-﻿components/WelcomeScene.tsx(129,21): error TS2322: Type 'undefined' is not assignable to type 'Element'.
-components/WelcomeScene.tsx(131,21): error TS2322: Type 'undefined' is not assignable to type 'Element'.
-components/WelcomeScene.tsx(132,21): error TS2322: Type 'undefined' is not assignable to type 'Element'.

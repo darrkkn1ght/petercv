@@ -1,29 +1,78 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Instrument_Serif, Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { ThemeProvider } from "@/components/ThemeProvider";
 import Navbar from "@/components/Navbar";
-import PageTransition from "@/components/PageTransition";
-import GlobalBackground from "@/components/GlobalBackground";
+import Footer from "@/components/Footer";
+import CommandPalette from "@/components/CommandPalette";
+import EditorialEntrance from "@/components/EditorialEntrance";
+import ScrollProgress from "@/components/ScrollProgress";
+import MagneticCursor from "@/components/MagneticCursor";
+import { siteConfig } from "@/data/site";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-serif",
   subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-sans",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+  variable: "--font-mono",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "Adewale Peter | Front-End Engineer",
-  description: "Portfolio of Adewale Peter - Front-End Engineer specializing in React, React Native, and creative web experiences.",
+  metadataBase: new URL(siteConfig.siteUrl),
+  title: {
+    default: `${siteConfig.name} — ${siteConfig.title}`,
+    template: `%s · ${siteConfig.shortName}`,
+  },
+  description: siteConfig.tagline,
+  keywords: [
+    "Adewale Peter Tomiwa",
+    "Full-Stack Product Engineer",
+    "Next.js",
+    "React",
+    "TypeScript",
+    "SaaS Engineering",
+    "PostgreSQL",
+    "Supabase",
+    "Software Engineer Nigeria",
+  ],
+  authors: [{ name: siteConfig.name }],
   openGraph: {
-    title: "Adewale Peter | Front-End Engineer",
-    description: "Portfolio showcasing premium web and mobile applications",
+    title: `${siteConfig.name} — ${siteConfig.title}`,
+    description: siteConfig.tagline,
+    url: siteConfig.siteUrl,
+    siteName: siteConfig.name,
     type: "website",
-  }
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteConfig.name} — ${siteConfig.title}`,
+    description: siteConfig.tagline,
+  },
 };
+
+const themeInitScript = `
+(function() {
+  try {
+    var saved = localStorage.getItem('ap-theme');
+    var theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+})();
+`;
 
 export default function RootLayout({
   children,
@@ -31,18 +80,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${instrumentSerif.variable} ${plusJakartaSans.variable} ${geistMono.variable} min-h-screen flex flex-col antialiased`}
       >
-        {/* Global 3D Background */}
-        <GlobalBackground />
-
-        <Navbar />
-
-        <PageTransition>
-          {children}
-        </PageTransition>
+        <ThemeProvider>
+          <EditorialEntrance />
+          <ScrollProgress />
+          <MagneticCursor />
+          <Navbar />
+          <CommandPalette />
+          <div className="flex-1">{children}</div>
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );
