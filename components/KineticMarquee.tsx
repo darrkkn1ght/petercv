@@ -3,13 +3,12 @@
 import { motion } from 'framer-motion';
 
 const items = [
-  'Full-Stack Product Engineering',
-  'SaaS & Fintech Systems',
-  'Distributed Commerce',
-  'Clinical Healthcare Platforms',
-  'Parallel Settlement Pipelines',
-  'Editorial UI & Motion Craft',
-  'Next.js · TypeScript · PostgreSQL',
+  'FULL-STACK PRODUCT ENGINEERING',
+  'SAAS & FINTECH',
+  'DISTRIBUTED SYSTEMS',
+  'INTERACTIVE EXPERIENCES',
+  'MULTI-DEVICE CRAFT',
+  'NEXT.JS · TYPESCRIPT · POSTGRESQL',
 ];
 
 export default function KineticMarquee() {
@@ -20,13 +19,13 @@ export default function KineticMarquee() {
           <span
             className={
               idx % 2 === 0
-                ? 'font-serif-display text-2xl italic text-[var(--ink)]'
-                : 'font-mono-tech text-xs uppercase tracking-[0.2em] text-[var(--ink-muted)]'
+                ? 'font-poster text-3xl sm:text-4xl tracking-tight text-white'
+                : 'font-mono-tech text-xs font-semibold uppercase tracking-[0.22em] text-black/80'
             }
           >
             {item}
           </span>
-          <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+          <span className="h-2 w-2 rotate-45 bg-black/75" />
         </div>
       ))}
     </div>
@@ -35,13 +34,13 @@ export default function KineticMarquee() {
   return (
     <div
       aria-label="Engineering disciplines"
-      className="relative overflow-hidden border-b border-[var(--border)] bg-[var(--surface)]/55 py-4 select-none"
+      className="relative z-10 overflow-hidden bg-[#FF4D1C] py-3.5 select-none shadow-[0_12px_40px_rgba(255,77,28,0.25)]"
     >
       <motion.div
         className="flex w-max whitespace-nowrap will-change-transform"
         animate={{ x: ['0%', '-50%'] }}
         transition={{
-          duration: 30,
+          duration: 24,
           ease: 'linear',
           repeat: Infinity,
         }}

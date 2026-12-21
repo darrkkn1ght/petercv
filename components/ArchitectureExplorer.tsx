@@ -28,7 +28,7 @@ const blueprints: DomainBlueprint[] = [
     label: 'SaaS & Row-Level Security',
     projectTitle: 'IMPRINT',
     projectSlug: 'imprint',
-    accent: '#E85D2A',
+    accent: "#FF4D1C",
     summary:
       'Server-only document persistence where anonymous direct database access is revoked and public shareable receipts expose zero private metadata.',
     nodes: [
@@ -67,7 +67,7 @@ const blueprints: DomainBlueprint[] = [
     label: 'Clinical Governance & Audit',
     projectTitle: 'Healthitude',
     projectSlug: 'healthitude',
-    accent: '#10B981',
+    accent: '#FF4D1C',
     summary:
       'Isolated doctor and patient authentication planes with verified-provider gating and immutable Break-Glass emergency audit trails.',
     nodes: [
@@ -106,7 +106,7 @@ const blueprints: DomainBlueprint[] = [
     label: 'Multi-Tier Community & Commerce',
     projectTitle: 'VATAR LIFESTYLE BY SOFT',
     projectSlug: 'vatar-lifestyle',
-    accent: '#F59E0B',
+    accent: '#FF4D1C',
     summary:
       'Three-tier live web platform uniting a public brand & live-quote storefront, an approval-gated Member Portal, and an Admin Control Center backed by Supabase RLS.',
     nodes: [
@@ -145,7 +145,7 @@ const blueprints: DomainBlueprint[] = [
     label: 'Parallel Settlement Pipelines',
     projectTitle: 'MoneySender & HyperFlow',
     projectSlug: 'moneysender',
-    accent: '#F97316',
+    accent: '#FF4D1C',
     summary:
       'High-throughput multi-account disbursement orchestration with millisecond cooldown tracking, parallel lanes, and 1-click TOTP auto-2FA.',
     nodes: [

@@ -2,38 +2,38 @@
 
 :root,
 [data-theme="dark"] {
-  --bg: #0a0a0b;
-  --surface: #131316;
-  --surface-elevated: #1b1b20;
-  --ink: #f4f3ef;
-  --ink-muted: #93939d;
-  --ink-subtle: #64646e;
-  --border: rgba(244, 243, 239, 0.09);
-  --border-strong: rgba(244, 243, 239, 0.2);
-  --accent: #e85d2a;
-  --accent-hover: #f26f3e;
-  --accent-soft: rgba(232, 93, 42, 0.12);
+  --bg: #060608;
+  --surface: #111116;
+  --surface-elevated: #191920;
+  --ink: #f5f5f2;
+  --ink-muted: #9898a6;
+  --ink-subtle: #666674;
+  --border: rgba(245, 245, 242, 0.09);
+  --border-strong: rgba(245, 245, 242, 0.19);
+  --accent: #ff4d1c;
+  --accent-hover: #ff6438;
+  --accent-soft: rgba(255, 77, 28, 0.14);
   --emerald: #10b981;
-  --selection-bg: rgba(232, 93, 42, 0.28);
-  --grid-line: rgba(244, 243, 239, 0.035);
+  --selection-bg: rgba(255, 77, 28, 0.32);
+  --grid-line: rgba(245, 245, 242, 0.04);
   color-scheme: dark;
 }
 
 [data-theme="light"] {
-  --bg: #f6f5f0;
-  --surface: #eceae2;
+  --bg: #f3f3ef;
+  --surface: #e7e7e0;
   --surface-elevated: #ffffff;
-  --ink: #111113;
-  --ink-muted: #52525b;
-  --ink-subtle: #71717a;
-  --border: rgba(17, 17, 19, 0.1);
-  --border-strong: rgba(17, 17, 19, 0.22);
-  --accent: #c8471a;
-  --accent-hover: #b23c13;
-  --accent-soft: rgba(200, 71, 26, 0.1);
+  --ink: #0a0a0c;
+  --ink-muted: #4b4b56;
+  --ink-subtle: #70707d;
+  --border: rgba(10, 10, 12, 0.1);
+  --border-strong: rgba(10, 10, 12, 0.22);
+  --accent: #ff4d1c;
+  --accent-hover: #e03c0e;
+  --accent-soft: rgba(255, 77, 28, 0.11);
   --emerald: #059669;
-  --selection-bg: rgba(200, 71, 26, 0.18);
-  --grid-line: rgba(17, 17, 19, 0.045);
+  --selection-bg: rgba(255, 77, 28, 0.22);
+  --grid-line: rgba(10, 10, 12, 0.045);
   color-scheme: light;
 }
 
@@ -51,7 +51,7 @@
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    transition: background-color 240ms ease, color 240ms ease;
+    transition: background-color 260ms ease, color 260ms ease;
   }
 
   ::selection {
@@ -60,12 +60,36 @@
   }
 }
 
+/* Primary Display — Syne ExtraBold 800 */
+.font-display,
 .font-serif-display {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.035em;
 }
 
+/* Monumental Poster — Big Shoulders Display Black 900 */
+.font-poster {
+  font-family: var(--font-poster), Impact, sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+}
+
+/* Technical Metadata — JetBrains Mono */
 .font-mono-tech {
   font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Architectural Outline Display Text */
+.text-outline-dark {
+  -webkit-text-stroke: 1.5px rgba(245, 245, 242, 0.22);
+  color: transparent;
+}
+
+.text-outline-light {
+  -webkit-text-stroke: 1.5px rgba(10, 10, 12, 0.18);
+  color: transparent;
 }
 
 /* Subtle architectural grid background utility */
@@ -74,29 +98,6 @@
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 64px 64px;
-}
-
-/* Subtle paper/film grain overlay */
-.editorial-grain {
-  background-image: radial-gradient(var(--border) 0.75px, transparent 0.75px);
-  background-size: 16px 16px;
-}
-
-@keyframes marqueeScroll {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.marquee-track {
-  animation: marqueeScroll 34s linear infinite;
-}
-
-.marquee-track:hover {
-  animation-play-state: paused;
 }
 
 /* Custom minimal scrollbar */
@@ -118,7 +119,6 @@
   background: var(--accent);
 }
 
-/* Respect reduced motion on scroll behavior */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -135,7 +135,7 @@
   html,
   body {
     background: #ffffff !important;
-    color: #111113 !important;
+    color: #0a0a0c !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }

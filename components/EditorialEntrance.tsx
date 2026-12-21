@@ -8,14 +8,14 @@ export default function EditorialEntrance() {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const seen = sessionStorage.getItem('ap-entrance-seen');
+    const seen = sessionStorage.getItem('ap-kinetic-entrance-v2');
     if (seen) return;
 
     setVisible(true);
-    sessionStorage.setItem('ap-entrance-seen', '1');
+    sessionStorage.setItem('ap-kinetic-entrance-v2', '1');
 
     const start = performance.now();
-    const duration = 950;
+    const duration = 900;
     let raf = 0;
 
     const tick = (now: number) => {
@@ -25,7 +25,7 @@ export default function EditorialEntrance() {
       if (pct < 100) {
         raf = requestAnimationFrame(tick);
       } else {
-        setTimeout(() => setVisible(false), 260);
+        setTimeout(() => setVisible(false), 240);
       }
     };
 
@@ -37,30 +37,30 @@ export default function EditorialEntrance() {
     <AnimatePresence>
       {visible && (
         <motion.div
-          key="editorial-entrance"
+          key="kinetic-entrance"
           initial={{ y: 0 }}
           exit={{
             y: '-100%',
             transition: { duration: 0.72, ease: [0.76, 0, 0.24, 1] },
           }}
           onClick={() => setVisible(false)}
-          className="no-print fixed inset-0 z-[120] flex cursor-pointer flex-col justify-between bg-[#0A0A0B] px-6 py-8 text-[#F4F3EF] sm:px-12 sm:py-10"
-          aria-label="Intro sequence — click to skip"
+          className="no-print fixed inset-0 z-[120] flex cursor-pointer flex-col justify-between bg-[#060608] px-6 py-8 text-[#F5F5F2] sm:px-12 sm:py-10"
+          aria-label="Intro sequence — tap to enter"
         >
-          {/* Top Coordinate Strip */}
-          <div className="flex items-center justify-between font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#8A8A93]">
-            <span>AP. · DIGITAL HEADQUARTERS</span>
-            <span className="hidden sm:inline">07.3775° N · 3.9470° E</span>
+          {/* Top Bar */}
+          <div className="flex items-center justify-between font-mono-tech text-[10px] uppercase tracking-[0.24em] text-white/45">
+            <span>AP. · STUDIO</span>
+            <span className="text-[#FF4D1C]">● LOADING EXPERIENCE</span>
           </div>
 
-          {/* Center Kinetic Wordmark */}
-          <div className="mx-auto max-w-4xl text-center space-y-4">
+          {/* Center Monumental Typography */}
+          <div className="mx-auto text-center space-y-2">
             <div className="overflow-hidden">
               <motion.p
-                initial={{ y: '100%', opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                className="font-mono-tech text-xs uppercase tracking-[0.28em] text-[#E85D2A]"
+                initial={{ y: '100%' }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                className="font-mono-tech text-[11px] uppercase tracking-[0.3em] text-[#FF4D1C]"
               >
                 Full-Stack Product Engineer
               </motion.p>
@@ -69,28 +69,27 @@ export default function EditorialEntrance() {
               <motion.h1
                 initial={{ y: '100%' }}
                 animate={{ y: 0 }}
-                transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="font-serif-display text-5xl tracking-tight sm:text-7xl md:text-8xl"
+                transition={{ duration: 0.6, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+                className="font-poster text-[clamp(4.2rem,15vw,11rem)] leading-[0.86] text-white"
               >
-                Adewale Peter{' '}
-                <span className="italic text-[#8A8A93]">Tomiwa</span>
+                ADEWALE PETER
               </motion.h1>
             </div>
           </div>
 
-          {/* Bottom Hairline Progress */}
+          {/* Bottom High-Voltage Vermilion Progress */}
           <div className="space-y-3">
-            <div className="flex items-end justify-between font-mono-tech text-xs">
-              <span className="text-[10px] uppercase tracking-[0.2em] text-[#64646E]">
-                Click anywhere to enter
+            <div className="flex items-end justify-between">
+              <span className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-white/40">
+                Tap anywhere to skip
               </span>
-              <span className="font-serif-display text-3xl tabular-nums leading-none text-[#F4F3EF]">
+              <span className="font-poster text-5xl sm:text-6xl leading-none tabular-nums text-[#FF4D1C]">
                 {String(progress).padStart(2, '0')}
               </span>
             </div>
-            <div className="h-px w-full bg-white/10 overflow-hidden">
+            <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
               <div
-                className="h-full bg-[#E85D2A] transition-all duration-75"
+                className="h-full rounded-full bg-[#FF4D1C] shadow-[0_0_20px_rgba(255,77,28,0.8)] transition-all duration-75"
                 style={{ width: `${progress}%` }}
               />
             </div>

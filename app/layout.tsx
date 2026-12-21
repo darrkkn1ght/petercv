@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
+import {
+  Syne,
+  Big_Shoulders,
+  Space_Grotesk,
+  JetBrains_Mono,
+} from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import Navbar from "@/components/Navbar";
@@ -10,22 +15,28 @@ import ScrollProgress from "@/components/ScrollProgress";
 import MagneticCursor from "@/components/MagneticCursor";
 import { siteConfig } from "@/data/site";
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-serif",
+const syne = Syne({
+  variable: "--font-display",
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
+  weight: ["600", "700", "800"],
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const bigShoulders = Big_Shoulders({
+  variable: "--font-poster",
+  subsets: ["latin"],
+  weight: ["700", "800", "900"],
+});
+
+const spaceGrotesk = Space_Grotesk({
   variable: "--font-sans",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
 
-const geistMono = Geist_Mono({
+const jetbrainsMono = JetBrains_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
@@ -85,7 +96,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body
-        className={`${instrumentSerif.variable} ${plusJakartaSans.variable} ${geistMono.variable} min-h-screen flex flex-col antialiased`}
+        className={`${syne.variable} ${bigShoulders.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} min-h-screen flex flex-col antialiased`}
       >
         <ThemeProvider>
           <EditorialEntrance />
