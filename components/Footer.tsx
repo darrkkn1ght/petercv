@@ -6,20 +6,40 @@ import { siteConfig } from '@/data/site';
 import CopyEmailButton from './CopyEmailButton';
 
 export default function Footer() {
-  const [localTime, setLocalTime] = useState<string>('');
+  const [clockText, setClockText] = useState<string>('');
 
   useEffect(() => {
     const updateClock = () => {
       try {
-        const formatted = new Intl.DateTimeFormat('en-GB', {
+        const now = new Date();
+        const myTime = new Intl.DateTimeFormat('en-GB', {
           timeZone: siteConfig.timezone,
           hour: '2-digit',
           minute: '2-digit',
           hour12: false,
-        }).format(new Date());
-        setLocalTime(`${formatted} WAT`);
+        }).format(now);
+
+        const visitorTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        const visitorTime = new Intl.DateTimeFormat('en-GB', {
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false,
+        }).format(now);
+
+        const visitorZoneShort =
+          new Intl.DateTimeFormat('en-US', { timeZoneName: 'short' })
+            .formatToParts(now)
+            .find((p) => p.type === 'timeZoneName')?.value ?? '';
+
+        if (visitorTz === siteConfig.timezone || myTime === visitorTime) {
+          setClockText(`Same timezone · ${myTime} WAT`);
+        } else {
+          setClockText(
+            `My time ${myTime} WAT · Your time ${visitorTime}${visitorZoneShort ? ` ${visitorZoneShort}` : ''}`
+          );
+        }
       } catch {
-        setLocalTime('WAT');
+        setClockText('WAT');
       }
     };
     updateClock();
@@ -95,16 +115,21 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-14 flex flex-col gap-3 border-t border-[var(--border)] pt-6 font-mono-tech text-[11px] text-[var(--ink-subtle)] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-3 border-t border-[var(--border)] pt-6 text-xs text-[var(--ink-subtle)] sm:flex-row sm:items-center sm:justify-between">
           <div>
             © {new Date().getFullYear()} {siteConfig.name}. Engineered with Next.js &amp; TypeScript.
           </div>
-          <div className="flex items-center gap-5">
-            <span>Ibadan, NG {localTime ? `· ${localTime}` : ''}</span>
+          <div className="flex flex-wrap items-center gap-5">
+            {clockText && (
+              <span className="inline-flex items-center gap-2 text-[var(--ink-muted)]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+                <span>{clockText}</span>
+              </span>
+            )}
             <button
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              className="text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors cursor-pointer"
+              className="font-medium text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors cursor-pointer"
             >
               Back to top ↑
             </button>
