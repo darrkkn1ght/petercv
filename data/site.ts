@@ -24,7 +24,7 @@ export const siteConfig = {
   title: "Full-Stack Product Engineer",
   tagline:
     "I design, engineer, and ship production web applications, SaaS platforms, commerce systems, and interactive software experiences.",
-  email: "peterandy888@gmail.com",
+  email: "peteradewaletomiwa@gmail.com",
   phone: "+234 812 974 4447",
   whatsappDisplay: "0703 350 1631",
   whatsappUrl: "https://wa.me/2347033501631?text=Hi%20Peter%2C%20I%20just%20checked%20out%20your%20portfolio%20and%20would%20love%20to%20discuss%20a%20project.",
