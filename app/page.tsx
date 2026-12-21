@@ -9,7 +9,7 @@ import ArchitectureExplorer from '@/components/ArchitectureExplorer';
 import Reveal from '@/components/Reveal';
 import MagneticButton from '@/components/MagneticButton';
 import CopyEmailButton from '@/components/CopyEmailButton';
-import { capabilities, timeline } from '@/data/site';
+import { timeline } from '@/data/site';
 import { flagshipProjects, featuredProjects, archiveProjects, projects } from '@/data/projects';
 
 export default function HomePage() {
@@ -36,54 +36,76 @@ export default function HomePage() {
       {/* 05. Signature Interactive Systems & Product Topology Explorer */}
       <ArchitectureExplorer />
 
-      {/* 05. Engineering Capabilities — Grounded in Shipped Work */}
-      <section className="relative z-20 mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
+      {/* 05. Core Capabilities — Tight 2x2 Studio Pillars */}
+      <section className="relative z-20 mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-28">
         <Reveal>
-          <div className="mb-14 max-w-2xl space-y-3">
-            <p className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[var(--accent)]">
-              03 / Capabilities
-            </p>
-            <h2 className="font-serif-display text-4xl leading-tight text-[var(--ink)] sm:text-5xl">
-              End-to-end engineering,{' '}
-              <span className="italic text-[var(--ink-muted)]">proven in production.</span>
-            </h2>
-            <p className="text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
-              Every capability below links directly to systems I have architected, built, and shipped.
-            </p>
+          <div className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div className="space-y-2">
+              <p className="text-sm font-semibold text-[var(--accent)]">
+                What I Build
+              </p>
+              <h2 className="font-display text-4xl leading-[0.95] text-[var(--ink)] sm:text-5xl">
+                FULL-STACK{' '}
+                <span className="text-[var(--ink-muted)]">CAPABILITIES</span>
+                <span className="text-[var(--accent)]">.</span>
+              </h2>
+            </div>
+            <Link
+              href="/about"
+              className="text-xs font-semibold text-[var(--ink-muted)] hover:text-[var(--accent)] transition-colors"
+            >
+              Full tech stack &amp; approach →
+            </Link>
           </div>
         </Reveal>
 
-        <div className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
-          {capabilities.map((cap, idx) => (
-            <Reveal key={cap.id} delay={idx * 0.03}>
-              <div className="group grid gap-6 py-8 transition-colors hover:bg-[var(--surface)]/30 md:grid-cols-12 md:items-start md:px-4">
-                <div className="md:col-span-1 font-mono-tech text-xs text-[var(--accent)] pt-1">
-                  {cap.index}
-                </div>
-                <div className="md:col-span-4">
-                  <h3 className="text-lg font-semibold text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
-                    {cap.title}
+        <div className="grid gap-5 md:grid-cols-2">
+          {[
+            {
+              index: '01',
+              title: 'Web & SaaS Products',
+              copy: 'End-to-end Next.js, React, and TypeScript apps with PostgreSQL, Supabase RLS, and clean product UX.',
+              proof: { title: 'IMPRINT', slug: 'imprint' },
+            },
+            {
+              index: '02',
+              title: 'Commerce & Fintech Systems',
+              copy: 'Multi-portal marketplaces, payment webhooks, wallets, and high-throughput settlement pipelines.',
+              proof: { title: 'VATAR LIFESTYLE', slug: 'vatar-lifestyle' },
+            },
+            {
+              index: '03',
+              title: 'APIs, Portals & Security',
+              copy: 'Role-gated dashboards, clinical & admin backends, 2FA, CSRF protection, and immutable audit trails.',
+              proof: { title: 'Healthitude', slug: 'healthitude' },
+            },
+            {
+              index: '04',
+              title: 'Interactive UI & Motion',
+              copy: 'Bold typography, fluid scroll choreography, and responsive mobile-first interfaces built to stand out.',
+              proof: { title: 'Tamberma Restaurant', slug: 'tamberma' },
+            },
+          ].map((pillar, idx) => (
+            <Reveal key={pillar.index} delay={idx * 0.04}>
+              <div className="flex h-full flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 space-y-5 transition-colors hover:border-[var(--accent)]/60">
+                <div className="space-y-2.5">
+                  <span className="font-poster text-3xl leading-none text-[var(--accent)]">
+                    {pillar.index}
+                  </span>
+                  <h3 className="font-display text-2xl text-[var(--ink)]">
+                    {pillar.title}
                   </h3>
-                  <ul className="mt-2.5 space-y-1 font-mono-tech text-[11px] text-[var(--ink-subtle)]">
-                    {cap.deliverables.map((item) => (
-                      <li key={item}>— {item}</li>
-                    ))}
-                  </ul>
+                  <p className="text-sm leading-relaxed text-[var(--ink-muted)]">
+                    {pillar.copy}
+                  </p>
                 </div>
-                <div className="md:col-span-4 text-sm leading-relaxed text-[var(--ink-muted)]">
-                  {cap.description}
-                </div>
-                <div className="md:col-span-3 flex flex-wrap gap-2 md:justify-end">
-                  {cap.proofProjects.map((proof) => (
-                    <Link
-                      key={proof.slug}
-                      href={`/work/${proof.slug}`}
-                      className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 font-mono-tech text-[11px] text-[var(--ink-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--ink)]"
-                    >
-                      {proof.title} ↗
-                    </Link>
-                  ))}
-                </div>
+                <Link
+                  href={`/work/${pillar.proof.slug}`}
+                  className="inline-flex w-fit items-center gap-1.5 text-xs font-semibold text-[var(--ink)] hover:text-[var(--accent)] transition-colors"
+                >
+                  <span>See {pillar.proof.title}</span>
+                  <span>↗</span>
+                </Link>
               </div>
             </Reveal>
           ))}

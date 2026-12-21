@@ -264,8 +264,8 @@ export default function ArchitectureExplorer() {
                 onClick={() => setSelectedNodeIdx(idx)}
                 className={`group relative rounded-2xl border p-5 text-left transition-all duration-300 cursor-pointer ${
                   isSelected
-                    ? 'border-white/40 bg-white/[0.09] shadow-2xl'
-                    : 'border-white/10 bg-white/[0.03] hover:border-white/25 hover:bg-white/[0.06]'
+                    ? 'border-[#FF4D1C]/60 bg-[#16161C] shadow-2xl'
+                    : 'border-white/10 bg-[#111116] hover:border-white/25 hover:bg-[#15151B]'
                 }`}
               >
                 {/* Animated live status dot */}
@@ -311,7 +311,7 @@ export default function ArchitectureExplorer() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.25 }}
-            className="mt-6 grid gap-6 rounded-2xl border border-white/15 bg-white/[0.04] p-6 sm:p-8 lg:grid-cols-12 lg:items-center"
+            className="mt-6 grid gap-6 rounded-2xl border border-white/15 bg-[#121217] p-6 sm:p-8 lg:grid-cols-12 lg:items-center shadow-2xl"
           >
             <div className="lg:col-span-8 space-y-2">
               <div className="flex flex-wrap items-center gap-3 font-mono-tech text-[11px] uppercase tracking-wider">
