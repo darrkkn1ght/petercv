@@ -4,8 +4,8 @@ import { useEffect, useRef } from 'react';
 import { useTheme } from './ThemeProvider';
 
 /**
- * Lightweight HTML5 Canvas architectural coordinate grid & subtle vector field.
- * Replaces the heavy Three.js WebGL scene with crisp, zero-bloat interactive geometry.
+ * Refined architectural canvas: ultra-subtle static dot grid + soft diffused pointer light.
+ * Zero distracting crosshairs or clutter behind typography.
  */
 export default function HeroCanvas() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -17,11 +17,11 @@ export default function HeroCanvas() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let animationFrameId = 0;
     let width = 0;
     let height = 0;
-    const pointer = { x: -9999, y: -9999, active: false };
+    const target = { x: -9999, y: -9999, active: false };
+    const current = { x: -9999, y: -9999 };
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -38,84 +38,75 @@ export default function HeroCanvas() {
 
     const onPointerMove = (e: MouseEvent) => {
       const rect = canvas.getBoundingClientRect();
-      pointer.x = e.clientX - rect.left;
-      pointer.y = e.clientY - rect.top;
-      pointer.active = true;
+      target.x = e.clientX - rect.left;
+      target.y = e.clientY - rect.top;
+      if (!target.active) {
+        current.x = target.x;
+        current.y = target.y;
+      }
+      target.active = true;
     };
 
     const onPointerLeave = () => {
-      pointer.active = false;
+      target.active = false;
     };
 
     window.addEventListener('mousemove', onPointerMove, { passive: true });
     window.addEventListener('mouseleave', onPointerLeave);
 
-    const spacing = 44;
     const isDark = theme === 'dark';
-    const baseColor = isDark ? 'rgba(244, 243, 239, 0.11)' : 'rgba(17, 17, 19, 0.11)';
-    const accentColor = isDark ? 'rgba(232, 93, 42, 0.65)' : 'rgba(200, 71, 26, 0.55)';
-    const ringColor = isDark ? 'rgba(244, 243, 239, 0.05)' : 'rgba(17, 17, 19, 0.055)';
-
-    let t = 0;
+    const dotColor = isDark ? 'rgba(244, 243, 239, 0.065)' : 'rgba(17, 17, 19, 0.075)';
+    const arcColor = isDark ? 'rgba(244, 243, 239, 0.035)' : 'rgba(17, 17, 19, 0.045)';
+    const spacing = 52;
 
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
 
-      // Architectural concentric compass arcs in top-right quadrant
+      // Subtle concentric editorial arcs anchored to right stage
       const cx = width * 0.78;
-      const cy = height * 0.42;
-      ctx.strokeStyle = ringColor;
+      const cy = height * 0.48;
+      ctx.strokeStyle = arcColor;
       ctx.lineWidth = 1;
-      for (let r = 110; r <= 390; r += 70) {
+      for (let r = 160; r <= 440; r += 90) {
         ctx.beginPath();
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
         ctx.stroke();
       }
 
-      // Subtle interactive dot & crosshair field
+      // Soft diffused pointer glow
+      if (target.active) {
+        current.x += (target.x - current.x) * 0.08;
+        current.y += (target.y - current.y) * 0.08;
+        const grad = ctx.createRadialGradient(
+          current.x,
+          current.y,
+          0,
+          current.x,
+          current.y,
+          280
+        );
+        grad.addColorStop(
+          0,
+          isDark ? 'rgba(232, 93, 42, 0.085)' : 'rgba(200, 71, 26, 0.06)'
+        );
+        grad.addColorStop(1, 'rgba(232, 93, 42, 0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, width, height);
+      }
+
+      // Quiet architectural dot matrix
+      ctx.fillStyle = dotColor;
       const cols = Math.ceil(width / spacing) + 1;
       const rows = Math.ceil(height / spacing) + 1;
-
       for (let row = 0; row < rows; row++) {
         for (let col = 0; col < cols; col++) {
-          const x = col * spacing;
-          const y = row * spacing;
-
-          const dx = pointer.active ? pointer.x - x : 9999;
-          const dy = pointer.active ? pointer.y - y : 9999;
-          const dist = Math.hypot(dx, dy);
-          const influence = pointer.active ? Math.max(0, 1 - dist / 190) : 0;
-
-          const wave = prefersReduced
-            ? 0
-            : Math.sin((col * 0.35 + row * 0.25) + t) * 1.4;
-
-          const px = x - dx * influence * 0.06;
-          const py = y - dy * influence * 0.06 + wave;
-
-          if (influence > 0.18) {
-            ctx.strokeStyle = accentColor;
-            ctx.lineWidth = 1;
-            const arm = 3 + influence * 4;
-            ctx.beginPath();
-            ctx.moveTo(px - arm, py);
-            ctx.lineTo(px + arm, py);
-            ctx.moveTo(px, py - arm);
-            ctx.lineTo(px, py + arm);
-            ctx.stroke();
-          } else {
-            ctx.fillStyle = baseColor;
-            ctx.beginPath();
-            ctx.arc(px, py, 1.15, 0, Math.PI * 2);
-            ctx.fill();
-          }
+          ctx.beginPath();
+          ctx.arc(col * spacing, row * spacing, 1, 0, Math.PI * 2);
+          ctx.fill();
         }
       }
 
-      if (!prefersReduced) {
-        t += 0.012;
-        animationFrameId = window.requestAnimationFrame(draw);
-      }
+      animationFrameId = window.requestAnimationFrame(draw);
     };
 
     draw();
@@ -132,7 +123,7 @@ export default function HeroCanvas() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 h-full w-full opacity-90"
+      className="pointer-events-none absolute inset-0 h-full w-full"
     />
   );
 }

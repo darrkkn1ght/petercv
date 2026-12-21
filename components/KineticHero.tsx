@@ -2,17 +2,16 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   motion,
   AnimatePresence,
   useScroll,
   useTransform,
-  useReducedMotion,
 } from 'framer-motion';
 import HeroCanvas from './HeroCanvas';
 import MagneticButton from './MagneticButton';
-import { siteConfig } from '@/data/site';
-import { projects } from '@/data/projects';
+import { flagshipProjects } from '@/data/projects';
 
 const roles = [
   'Full-Stack Product Engineer',
@@ -23,99 +22,97 @@ const roles = [
 
 export default function KineticHero() {
   const containerRef = useRef<HTMLElement>(null);
-  const prefersReduced = useReducedMotion();
   const [roleIndex, setRoleIndex] = useState(0);
+  const [activeSlide, setActiveSlide] = useState(0);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start start', 'end start'],
   });
 
-  const headlineY = useTransform(scrollYProgress, [0, 1], [0, prefersReduced ? 0 : 90]);
-  const headlineOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0.25]);
-  const cardY = useTransform(scrollYProgress, [0, 1], [0, prefersReduced ? 0 : -45]);
+  const headlineY = useTransform(scrollYProgress, [0, 1], [0, 75]);
+  const headlineOpacity = useTransform(scrollYProgress, [0, 0.78], [1, 0.25]);
+  const deckY = useTransform(scrollYProgress, [0, 1], [0, -36]);
 
   useEffect(() => {
-    const id = setInterval(() => {
+    const roleTimer = setInterval(() => {
       setRoleIndex((prev) => (prev + 1) % roles.length);
     }, 3200);
-    return () => clearInterval(id);
+    const slideTimer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % flagshipProjects.length);
+    }, 4500);
+    return () => {
+      clearInterval(roleTimer);
+      clearInterval(slideTimer);
+    };
   }, []);
+
+  const currentProject = flagshipProjects[activeSlide] ?? flagshipProjects[0];
 
   return (
     <section
       ref={containerRef}
-      className="relative flex min-h-[92vh] flex-col justify-between overflow-hidden border-b border-[var(--border)] pt-24 pb-12 sm:pt-32 sm:pb-16"
+      className="relative flex min-h-[92vh] flex-col justify-between overflow-hidden border-b border-[var(--border)] pt-28 pb-12 sm:pt-36 sm:pb-16"
     >
       <HeroCanvas />
 
       {/* Subtle architectural ambient warmth */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-40 right-[-10%] h-[540px] w-[540px] rounded-full opacity-[0.09] blur-[120px]"
+        className="pointer-events-none absolute -top-40 right-[-10%] h-[520px] w-[520px] rounded-full opacity-[0.08] blur-[130px]"
         style={{ backgroundColor: 'var(--accent)' }}
       />
 
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-between px-5 sm:px-8">
-        {/* Top Live Status Rail */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-5 font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[var(--ink-muted)]">
-          <div className="inline-flex items-center gap-2.5">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--emerald)] opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--emerald)]" />
-            </span>
-            <span className="text-[var(--ink)]">{siteConfig.availability}</span>
-          </div>
-          <div className="flex items-center gap-4">
-            <span>{siteConfig.remoteStatus}</span>
-            <span className="hidden text-[var(--ink-subtle)] sm:inline">·</span>
-            <span className="hidden text-[var(--ink-subtle)] sm:inline">
-              {projects.length} SHIPPED SYSTEMS
-            </span>
-          </div>
-        </div>
-
-        {/* Center Kinetic Display Composition */}
-        <div className="my-auto grid gap-12 py-12 lg:grid-cols-12 lg:items-end lg:py-16">
+        {/* Center Editorial Composition */}
+        <div className="my-auto grid gap-12 py-6 lg:grid-cols-12 lg:items-center lg:gap-10">
+          {/* Left Column: Kinetic Identity */}
           <motion.div
             style={{ y: headlineY, opacity: headlineOpacity }}
-            className="lg:col-span-8 space-y-6"
+            className="lg:col-span-7 space-y-6"
           >
-            {/* Dynamic Masked Role Switcher */}
-            <div className="h-6 overflow-hidden">
-              <AnimatePresence mode="wait">
-                <motion.p
-                  key={roles[roleIndex]}
-                  initial={prefersReduced ? false : { y: 20, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  exit={prefersReduced ? undefined : { y: -20, opacity: 0 }}
-                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                  className="font-mono-tech text-xs uppercase tracking-[0.24em] text-[var(--accent)]"
-                >
-                  {roles[roleIndex]}
-                </motion.p>
-              </AnimatePresence>
+            {/* Clean Inline Eyebrow + Quiet Availability Dot */}
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)]/75 px-3 py-1 font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--emerald)]" />
+                <span>Ibadan · Remote Worldwide</span>
+              </span>
+
+              <div className="h-5 overflow-hidden">
+                <AnimatePresence mode="wait">
+                  <motion.span
+                    key={roles[roleIndex]}
+                    initial={{ y: 18, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    exit={{ y: -18, opacity: 0 }}
+                    transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                    className="block font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[var(--accent)]"
+                  >
+                    {roles[roleIndex]}
+                  </motion.span>
+                </AnimatePresence>
+              </div>
             </div>
 
-            <h1 className="font-serif-display text-[clamp(3.6rem,9.5vw,7.8rem)] leading-[0.89] tracking-tight text-[var(--ink)]">
+            <h1 className="font-serif-display text-[clamp(3.6rem,8.8vw,7.4rem)] leading-[0.89] tracking-tight text-[var(--ink)]">
               Adewale
               <br />
               <span className="italic text-[var(--ink-muted)]">Peter Tomiwa</span>
             </h1>
 
-            <p className="max-w-2xl text-lg leading-relaxed text-[var(--ink-muted)] sm:text-xl">
+            <p className="max-w-xl text-base leading-relaxed text-[var(--ink-muted)] sm:text-lg">
               I design, architect, and ship high-craft web products, SaaS tools,
               multi-portal marketplaces, and intelligent backend systems — turning
               complex requirements into unmistakable digital experiences.
             </p>
 
             {/* Magnetic CTAs */}
-            <div className="flex flex-wrap items-center gap-4 pt-3">
+            <div className="flex flex-wrap items-center gap-4 pt-2">
               <MagneticButton>
                 <Link
                   href="/work"
                   data-cursor="EXPLORE WORK →"
-                  className="group inline-flex items-center gap-3 rounded-full bg-[var(--ink)] px-7 py-4 text-sm font-semibold text-[var(--bg)] transition-colors hover:bg-[var(--accent)] hover:text-white"
+                  className="group inline-flex items-center gap-3 rounded-full bg-[var(--ink)] px-7 py-3.5 text-sm font-semibold text-[var(--bg)] transition-colors hover:bg-[var(--accent)] hover:text-white"
                 >
                   <span>Explore Selected Work</span>
                   <span className="transition-transform duration-200 group-hover:translate-x-1">
@@ -127,7 +124,7 @@ export default function KineticHero() {
               <MagneticButton>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)]/75 px-7 py-4 text-sm font-medium text-[var(--ink)] backdrop-blur-sm transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                  className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)]/75 px-7 py-3.5 text-sm font-medium text-[var(--ink)] backdrop-blur-sm transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
                 >
                   Start a Collaboration
                 </Link>
@@ -135,58 +132,101 @@ export default function KineticHero() {
 
               <Link
                 href="/resume"
-                className="inline-flex items-center gap-1.5 px-3 py-2 font-mono-tech text-xs uppercase tracking-[0.15em] text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]"
+                className="inline-flex items-center gap-1.5 px-2.5 py-2 font-mono-tech text-xs uppercase tracking-[0.15em] text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]"
               >
                 Resume ↗
               </Link>
             </div>
           </motion.div>
 
-          {/* Right Parallax Interactive Telemetry Card */}
-          <motion.div style={{ y: cardY }} className="lg:col-span-4">
-            <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--surface)]/85 p-6 backdrop-blur-md space-y-5 shadow-xl">
-              <div className="flex items-center justify-between border-b border-[var(--border)] pb-3 font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[var(--ink-subtle)]">
-                <span>Live Studio Spec</span>
-                <span className="text-[var(--accent)]">● ACTIVE</span>
-              </div>
+          {/* Right Column: Art-Directed Interactive Flagship Preview Deck */}
+          <motion.div style={{ y: deckY }} className="lg:col-span-5">
+            <div className="relative">
+              {/* Subtle layered back card for physical depth */}
+              <div
+                aria-hidden="true"
+                className="absolute -inset-x-3 -bottom-3 top-4 rounded-3xl border border-[var(--border)] bg-[var(--surface)]/50 -rotate-1"
+              />
 
-              <div className="space-y-3">
-                {[
-                  { label: 'Flagship Systems', value: '04 Case Studies' },
-                  { label: 'Core Stack', value: 'Next.js · TS · PostgreSQL' },
-                  { label: 'Backend & Queues', value: 'Fastify · FastAPI · BullMQ' },
-                  { label: 'Security Craft', value: 'RLS · TOTP 2FA · AES-256' },
-                ].map((row) => (
-                  <div
-                    key={row.label}
-                    className="flex items-baseline justify-between gap-3 border-b border-[var(--border)]/60 pb-2.5 last:border-b-0 last:pb-0"
-                  >
-                    <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[var(--ink-subtle)]">
-                      {row.label}
-                    </span>
-                    <span className="text-xs font-medium text-[var(--ink)] text-right">
-                      {row.value}
+              {/* Main Visual Stage */}
+              <div className="relative overflow-hidden rounded-3xl border border-[var(--border-strong)] bg-[var(--surface-elevated)] p-3 shadow-2xl">
+                <Link
+                  href={`/work/${currentProject.slug}`}
+                  data-cursor="OPEN PROJECT ↗"
+                  className="group relative block aspect-[16/11] w-full overflow-hidden rounded-2xl bg-[#0C0C0E]"
+                >
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={currentProject.slug}
+                      initial={{ opacity: 0, scale: 1.04 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.98 }}
+                      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                      className="absolute inset-0"
+                    >
+                      {currentProject.image && (
+                        <Image
+                          src={currentProject.image}
+                          alt={`${currentProject.title} — ${currentProject.subtitle}`}
+                          fill
+                          priority
+                          sizes="(max-width: 1024px) 100vw, 480px"
+                          className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                        />
+                      )}
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />
+                    </motion.div>
+                  </AnimatePresence>
+
+                  {/* Overlaid Editorial Caption */}
+                  <div className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between p-4 text-white">
+                    <div>
+                      <div className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-white/70">
+                        {currentProject.index} · {currentProject.category}
+                      </div>
+                      <div className="font-serif-display text-2xl leading-tight">
+                        {currentProject.title}
+                      </div>
+                    </div>
+                    <span className="rounded-full border border-white/25 bg-black/45 px-3 py-1 font-mono-tech text-[10px] uppercase tracking-wider backdrop-blur-md">
+                      View ↗
                     </span>
                   </div>
-                ))}
-              </div>
+                </Link>
 
-              <button
-                type="button"
-                onClick={() => window.dispatchEvent(new CustomEvent('open-command-palette'))}
-                className="flex w-full items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 font-mono-tech text-[11px] text-[var(--ink-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--ink)] cursor-pointer"
-              >
-                <span>Quick Jump / Search</span>
-                <kbd className="rounded border border-[var(--border-strong)] px-1.5 py-0.5 text-[10px]">
-                  ⌘K
-                </kbd>
-              </button>
+                {/* Interactive Slide Selector Bar */}
+                <div className="mt-3 flex items-center justify-between gap-2 px-1">
+                  <div className="flex items-center gap-1.5">
+                    {flagshipProjects.map((proj, idx) => {
+                      const isCurrent = idx === activeSlide;
+                      return (
+                        <button
+                          key={proj.slug}
+                          type="button"
+                          onClick={() => setActiveSlide(idx)}
+                          aria-label={`Preview ${proj.title}`}
+                          className={`rounded-full px-2.5 py-1 font-mono-tech text-[10px] transition-all cursor-pointer ${
+                            isCurrent
+                              ? 'bg-[var(--ink)] text-[var(--bg)] font-semibold'
+                              : 'text-[var(--ink-muted)] hover:bg-[var(--surface)] hover:text-[var(--ink)]'
+                          }`}
+                        >
+                          {proj.index}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[var(--ink-subtle)]">
+                    Featured Reel
+                  </span>
+                </div>
+              </div>
             </div>
           </motion.div>
         </div>
 
         {/* Bottom Scroll Cue */}
-        <div className="flex items-center justify-between pt-4 font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[var(--ink-subtle)]">
+        <div className="flex items-center justify-between pt-6 font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[var(--ink-subtle)]">
           <span>Scroll to explore selected works</span>
           <a
             href="#selected-work"
