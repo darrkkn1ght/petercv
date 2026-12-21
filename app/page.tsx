@@ -10,7 +10,7 @@ import ChapterRail from '@/components/ChapterRail';
 import Reveal from '@/components/Reveal';
 import MagneticButton from '@/components/MagneticButton';
 import CopyEmailButton from '@/components/CopyEmailButton';
-import { timeline } from '@/data/site';
+import { siteConfig, timeline } from '@/data/site';
 import { flagshipProjects, featuredProjects, archiveProjects, projects } from '@/data/projects';
 
 export default function HomePage() {
@@ -211,16 +211,26 @@ export default function HomePage() {
               </div>
               <div className="lg:col-span-4 flex flex-col gap-3 lg:items-end">
                 <MagneticButton className="w-full lg:w-auto">
+                  <a
+                    href={siteConfig.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cursor="CHAT NOW ↗"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#FF4D1C] px-7 py-4 text-sm font-bold text-white shadow-[0_12px_36px_rgba(255,77,28,0.4)] transition-transform hover:-translate-y-0.5 lg:w-auto"
+                  >
+                    <span>Chat on WhatsApp</span>
+                    <span>↗</span>
+                  </a>
+                </MagneticButton>
+                <div className="flex flex-wrap gap-2.5 w-full lg:justify-end">
                   <Link
                     href="/contact"
-                    data-cursor="LET'S TALK →"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-7 py-4 text-sm font-semibold text-[#0B0B0E] transition-colors hover:bg-[#E85D2A] hover:text-white lg:w-auto"
+                    className="inline-flex flex-1 lg:flex-none items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-bold text-[#0B0B0E] transition-colors hover:bg-white/90"
                   >
-                    <span>Start a Conversation</span>
-                    <span>→</span>
+                    <span>Project Inquiry →</span>
                   </Link>
-                </MagneticButton>
-                <CopyEmailButton className="justify-center rounded-full border border-white/20 bg-white/[0.05] px-5 py-2.5 font-mono-tech text-xs text-white/80 hover:border-white/40 hover:text-white" />
+                  <CopyEmailButton className="justify-center rounded-full border border-white/20 bg-white/[0.05] px-4 py-2.5 font-mono-tech text-xs text-white/80 hover:border-white/40 hover:text-white" />
+                </div>
               </div>
             </div>
           </div>

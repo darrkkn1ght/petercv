@@ -127,7 +127,24 @@ export default function ContactPage() {
 
                 <div className="border-t border-[var(--border)] pt-4">
                   <div className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[var(--ink-subtle)]">
-                    Phone / WhatsApp
+                    WhatsApp (Fastest Reply)
+                  </div>
+                  <div className="mt-2 flex flex-wrap items-center gap-3">
+                    <a
+                      href={siteConfig.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full bg-[#FF4D1C] px-4 py-2 text-xs font-bold text-white shadow-[0_8px_24px_rgba(255,77,28,0.3)] transition-transform hover:-translate-y-0.5"
+                    >
+                      <span>Chat on WhatsApp ({siteConfig.whatsappDisplay})</span>
+                      <span>↗</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div className="border-t border-[var(--border)] pt-4">
+                  <div className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[var(--ink-subtle)]">
+                    Phone
                   </div>
                   <a
                     href={`tel:${siteConfig.phone.replace(/\s/g, '')}`}
@@ -158,8 +175,8 @@ export default function ContactPage() {
                 {[
                   { label: 'GitHub', handle: '@darrkkn1ght', href: siteConfig.socials.github },
                   { label: 'LinkedIn', handle: 'Connect ↗', href: siteConfig.socials.linkedin },
-                  { label: 'X / Twitter', handle: '@peterandersonc', href: siteConfig.socials.twitter },
-                  { label: 'Instagram', handle: '@peterandersondesu', href: siteConfig.socials.instagram },
+                  { label: 'X / Twitter', handle: '@MilesPetes', href: siteConfig.socials.twitter },
+                  { label: 'Instagram', handle: '@dark.knighthq', href: siteConfig.socials.instagram },
                 ].map((social) => (
                   <a
                     key={social.label}
