@@ -1,52 +1,80 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
+const STORAGE_KEY = 'ap-cinema-entrance-v6';
+
 /**
- * Dramatic, weighted 3-beat cinema entrance (~4.1s total, tap anywhere to skip):
- * Beat 1 (0.0s–1.7s): Full 360° 3D spinning `AP.` monogram inside dual counter-rotating Vermilion orbital rings.
- * Beat 2 (1.7s–3.2s): Staggered split reveal of `ADEWALE` + `PETER.` across a glowing `#FF4D1C` light seam.
- * Beat 3 (3.2s–4.15s): Heavy cinema shutters glide open (top up, bottom down) unveiling the Hero.
+ * Bulletproof 3-beat cinema entrance (~4.2s total, tap anywhere to skip):
+ * - Pre-paint `#ap-intro-shield` (z-125) stays solid pitch-black underneath during Beats 1 & 2,
+ *   guaranteeing ZERO flash of the landing page before or between beats.
+ * - `sessionStorage` is written ONLY on completion or manual skip so React StrictMode
+ *   can never abort or skip the sequence midway.
+ * - Shield is removed at the exact start of Beat 3 (`split`) while both shutters (z-130)
+ *   are still closed, then the shutters glide smoothly apart to unveil the Hero.
  */
 export default function EditorialEntrance() {
-  const [phase, setPhase] = useState<'hidden' | 'monogram' | 'wordmark' | 'split'>('hidden');
+  const [phase, setPhase] = useState<'idle' | 'monogram' | 'wordmark' | 'split' | 'done'>('idle');
+  const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+
+  const finishIntro = () => {
+    timersRef.current.forEach(clearTimeout);
+    timersRef.current = [];
+    try {
+      sessionStorage.setItem(STORAGE_KEY, '1');
+    } catch {}
+    document.documentElement.removeAttribute('data-intro');
+    document.body.style.overflow = '';
+    setPhase('done');
+  };
 
   useEffect(() => {
-    const seen = sessionStorage.getItem('ap-cinema-entrance-v5');
-    if (seen) {
+    let alreadySeen = false;
+    try {
+      alreadySeen = Boolean(sessionStorage.getItem(STORAGE_KEY));
+    } catch {}
+
+    if (alreadySeen) {
       document.documentElement.removeAttribute('data-intro');
+      setPhase('done');
       return;
     }
 
-    sessionStorage.setItem('ap-cinema-entrance-v5', '1');
+    // Lock scroll while the cinema sequence plays
+    document.body.style.overflow = 'hidden';
     setPhase('monogram');
 
-    // Remove pre-paint shield right after React renders our shutters at z-[130]
-    const shieldCleanup = requestAnimationFrame(() => {
-      document.documentElement.removeAttribute('data-intro');
-    });
+    const t1 = setTimeout(() => {
+      setPhase('wordmark');
+    }, 1750);
 
-    const t1 = setTimeout(() => setPhase('wordmark'), 1700);
-    const t2 = setTimeout(() => setPhase('split'), 3200);
-    const t3 = setTimeout(() => setPhase('hidden'), 4200);
+    const t2 = setTimeout(() => {
+      // Remove the solid shield behind our closed shutters right before they split open
+      document.documentElement.removeAttribute('data-intro');
+      setPhase('split');
+    }, 3300);
+
+    const t3 = setTimeout(() => {
+      finishIntro();
+    }, 4300);
+
+    timersRef.current = [t1, t2, t3];
 
     return () => {
-      cancelAnimationFrame(shieldCleanup);
-      clearTimeout(t1);
-      clearTimeout(t2);
-      clearTimeout(t3);
-      document.documentElement.removeAttribute('data-intro');
+      timersRef.current.forEach(clearTimeout);
+      timersRef.current = [];
+      document.body.style.overflow = '';
     };
   }, []);
 
-  if (phase === 'hidden') return null;
+  if (phase === 'idle' || phase === 'done') return null;
 
   const isSplitting = phase === 'split';
 
   return (
     <div
-      onClick={() => setPhase('hidden')}
+      onClick={finishIntro}
       aria-label="Intro sequence — tap to skip"
       className="no-print fixed inset-0 z-[130] cursor-pointer overflow-hidden select-none"
     >
@@ -74,7 +102,7 @@ export default function EditorialEntrance() {
             ? { scaleX: 1, opacity: 1 }
             : isSplitting
               ? { scaleX: 1.15, opacity: 0 }
-              : { scaleX: 0.15, opacity: 0.25 }
+              : { scaleX: 0.12, opacity: 0.25 }
         }
         transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
         className="pointer-events-none absolute top-1/2 left-0 right-0 z-10 h-[2px] -translate-y-1/2 bg-gradient-to-r from-transparent via-[#FF4D1C] to-transparent shadow-[0_0_28px_rgba(255,77,28,1)]"
@@ -113,7 +141,7 @@ export default function EditorialEntrance() {
                 viewBox="0 0 220 220"
                 initial={{ rotate: 0, opacity: 0 }}
                 animate={{ rotate: 360, opacity: 1 }}
-                transition={{ duration: 1.65, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 1.7, ease: [0.16, 1, 0.3, 1] }}
                 className="absolute"
               >
                 <circle
@@ -143,7 +171,7 @@ export default function EditorialEntrance() {
                 viewBox="0 0 164 164"
                 initial={{ rotate: 0, opacity: 0 }}
                 animate={{ rotate: -270, opacity: 0.85 }}
-                transition={{ duration: 1.65, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 1.7, ease: [0.16, 1, 0.3, 1] }}
                 className="absolute"
               >
                 <circle
@@ -162,7 +190,7 @@ export default function EditorialEntrance() {
                 initial={{ rotateY: -360, scale: 0.6 }}
                 animate={{ rotateY: 0, scale: 1 }}
                 transition={{
-                  duration: 1.35,
+                  duration: 1.4,
                   ease: [0.16, 1, 0.3, 1],
                 }}
                 className="font-display text-6xl sm:text-7xl text-white tracking-tighter"

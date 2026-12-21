@@ -79,7 +79,7 @@ const themeInitScript = `
     var saved = localStorage.getItem('ap-theme');
     var theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
     document.documentElement.setAttribute('data-theme', theme);
-    if (!sessionStorage.getItem('ap-cinema-entrance-v5')) {
+    if (!sessionStorage.getItem('ap-cinema-entrance-v6')) {
       document.documentElement.setAttribute('data-intro', 'active');
     }
   } catch (e) {
