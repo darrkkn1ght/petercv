@@ -124,7 +124,7 @@ export default function KineticHero() {
               </div>
             </div>
 
-            <h1 className="font-display text-[clamp(2.6rem,7.8vw,6.8rem)] leading-[0.94] text-white">
+            <h1 className="font-display text-[clamp(2.15rem,8.2vw,6.8rem)] leading-[0.94] text-white break-words">
               ADEWALE <span className="text-white/45">PETER</span>
               <span className="text-[#FF4D1C]">.</span>
             </h1>
@@ -202,8 +202,8 @@ export default function KineticHero() {
                   </div>
                 </Link>
 
-                {/* Floating Overlapping Phone Mockup */}
-                <div className="pointer-events-none absolute -bottom-1 -right-2 sm:-right-4 z-20 w-[108px] sm:w-[138px] rounded-[1.6rem] border-[4px] border-[#262630] bg-black p-1 shadow-[0_24px_60px_rgba(0,0,0,0.85)] ring-1 ring-white/20">
+                {/* Floating Overlapping Phone Mockup — stays strictly inside mobile bounds */}
+                <div className="pointer-events-none absolute -bottom-1 right-2 sm:-right-4 z-20 w-[96px] sm:w-[138px] rounded-[1.5rem] border-[4px] border-[#262630] bg-black p-1 shadow-[0_24px_60px_rgba(0,0,0,0.85)] ring-1 ring-white/20">
                   <div className="mx-auto mb-1 h-2 w-9 rounded-full bg-black" />
                   <div className="relative aspect-[9/18.5] w-full overflow-hidden rounded-[1.15rem]">
                     <AnimatePresence mode="wait">
@@ -228,8 +228,8 @@ export default function KineticHero() {
                 </div>
               </div>
 
-              {/* Clean Slide Dots */}
-              <div className="mt-3 flex items-center gap-2">
+              {/* Clean Wrapping Slide Pills */}
+              <div className="mt-3 flex flex-wrap items-center gap-2">
                 {heroSlides.map((s, idx) => {
                   const isCurrent = idx === activeSlide;
                   return (

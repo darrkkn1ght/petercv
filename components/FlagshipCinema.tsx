@@ -62,7 +62,7 @@ export default function FlagshipCinema({ flagships, totalCount }: FlagshipCinema
                 <p className="text-sm font-semibold text-[#FF4D1C]">
                   Selected Work
                 </p>
-                <h2 className="font-display text-4xl leading-[0.94] text-white sm:text-6xl md:text-7xl">
+                <h2 className="font-display text-3xl leading-[0.95] text-white sm:text-6xl md:text-7xl">
                   BUILT TO{' '}
                   <span className="text-white/40">STAND OUT</span>
                   <span className="text-[#FF4D1C]">.</span>
@@ -141,7 +141,7 @@ export default function FlagshipCinema({ flagships, totalCount }: FlagshipCinema
                         )}
                       </div>
 
-                      <h3 className="font-display text-4xl leading-[0.95] sm:text-6xl">
+                      <h3 className="font-display text-3xl leading-[0.96] sm:text-5xl md:text-6xl break-words">
                         <Link
                           href={`/work/${project.slug}`}
                           className="hover:text-[#FF4D1C] transition-colors"

@@ -94,16 +94,16 @@ export default function DeviceMockupStage({
                 className="group relative block overflow-hidden rounded-2xl border border-white/15 bg-[#0C0C10] shadow-[0_32px_90px_rgba(0,0,0,0.55)]"
               >
                 {/* Ultra-thin frameless studio top bar */}
-                <div className="flex items-center justify-between border-b border-white/10 bg-[#131319] px-4 py-2.5">
-                  <div className="flex items-center gap-1.5">
+                <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-[#131319] px-3.5 py-2.5 sm:px-4">
+                  <div className="flex shrink-0 items-center gap-1.5">
                     <span className="h-2 w-2 rounded-full bg-[#FF4D1C]" />
                     <span className="h-2 w-2 rounded-full bg-white/20" />
                     <span className="h-2 w-2 rounded-full bg-white/20" />
                   </div>
-                  <span className="truncate font-mono-tech text-[10px] tracking-wider text-white/50">
+                  <span className="min-w-0 flex-1 truncate text-center font-mono-tech text-[10px] tracking-wider text-white/50">
                     {hostLabel}
                   </span>
-                  <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#FF4D1C]">
+                  <span className="shrink-0 whitespace-nowrap font-mono-tech text-[10px] uppercase tracking-wider text-[#FF4D1C]">
                     {activeScreen.label}
                   </span>
                 </div>
