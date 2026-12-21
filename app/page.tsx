@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import ScrollRibbon from '@/components/ScrollRibbon';
 import KineticHero from '@/components/KineticHero';
 import KineticMarquee from '@/components/KineticMarquee';
 import FlagshipCinema from '@/components/FlagshipCinema';
@@ -15,9 +14,6 @@ import { flagshipProjects, featuredProjects, archiveProjects, projects } from '@
 export default function HomePage() {
   return (
     <main className="relative">
-      {/* Organic Thick Scroll-Drawn Electric Signal Vermilion Ribbon */}
-      <ScrollRibbon />
-
       {/* 01. Kinetic Scroll-Reactive Hero */}
       <KineticHero />
 
