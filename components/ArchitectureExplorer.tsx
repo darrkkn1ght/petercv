@@ -211,7 +211,7 @@ export default function ArchitectureExplorer() {
         style={{ backgroundColor: active.accent }}
       />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="relative z-20 mx-auto max-w-6xl px-5 sm:px-8">
         {/* Header */}
         <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="space-y-3">

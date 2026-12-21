@@ -51,10 +51,10 @@ const flagshipScreensMap: Record<
 
 export default function FlagshipCinema({ flagships, totalCount }: FlagshipCinemaProps) {
   return (
-    <section id="selected-work" className="relative z-10">
+    <section id="selected-work" className="relative">
       {/* Chapter Intro */}
       <div className="bg-[#060608] text-[#F5F5F2] pt-24 pb-14 sm:pt-32 sm:pb-16">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="relative z-20 mx-auto max-w-6xl px-5 sm:px-8">
           <Reveal>
             <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-8 md:flex-row md:items-end">
               <div className="space-y-2">
@@ -115,7 +115,7 @@ export default function FlagshipCinema({ flagships, totalCount }: FlagshipCinema
                 {project.index}
               </div>
 
-              <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8 space-y-10">
+              <div className="relative z-20 mx-auto max-w-6xl px-5 sm:px-8 space-y-10">
                 {/* Clean, Concise Top Header — Let the Product Visual Lead */}
                 <Reveal>
                   <div className="grid gap-6 lg:grid-cols-12 lg:items-end">

@@ -85,7 +85,7 @@ export default function KineticHero() {
   return (
     <section
       ref={containerRef}
-      className="relative z-10 flex min-h-[96vh] flex-col justify-between overflow-hidden bg-[#060608] pt-24 pb-12 text-[#F5F5F2] sm:pt-32 sm:pb-16"
+      className="relative flex min-h-[96vh] flex-col justify-between overflow-hidden bg-[#060608] pt-24 pb-12 text-[#F5F5F2] sm:pt-32 sm:pb-16"
     >
       <HeroCanvas />
 
@@ -98,7 +98,7 @@ export default function KineticHero() {
         BUILD · DESIGN · SHIP · SCALE
       </motion.div>
 
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-between px-5 sm:px-8">
+      <div className="relative z-20 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-between px-5 sm:px-8">
         <div className="my-auto space-y-10 py-6">
           {/* Top Full-Width Unobstructed Monumental Headline */}
           <div className="space-y-4">

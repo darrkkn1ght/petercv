@@ -18,8 +18,8 @@ export default function LiveAppsShowcase({ projects }: LiveAppsShowcaseProps) {
   const rest = projects.filter((p) => p.slug !== 'tamberma');
 
   return (
-    <section className="relative z-10 bg-[#F3F3EF] py-24 text-[#0A0A0C] sm:py-32">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 space-y-20">
+    <section className="relative bg-[#F3F3EF] py-24 text-[#0A0A0C] sm:py-32">
+      <div className="relative z-20 mx-auto max-w-6xl px-5 sm:px-8 space-y-20">
         {/* Header */}
         <Reveal>
           <div className="flex flex-col justify-between gap-6 border-b border-black/10 pb-8 md:flex-row md:items-end">

@@ -37,7 +37,7 @@ export default function HomePage() {
       <ArchitectureExplorer />
 
       {/* 05. Engineering Capabilities — Grounded in Shipped Work */}
-      <section className="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
+      <section className="relative z-20 mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
         <Reveal>
           <div className="mb-14 max-w-2xl space-y-3">
             <p className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[var(--accent)]">
@@ -92,7 +92,7 @@ export default function HomePage() {
 
       {/* 06. Experience & Journey Timeline */}
       <section className="border-t border-[var(--border)] bg-[var(--surface)]/35">
-        <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
+        <div className="relative z-20 mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
           <Reveal>
             <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div className="space-y-3">
@@ -154,7 +154,7 @@ export default function HomePage() {
       </section>
 
       {/* 07. High-Contrast Closing Collaboration Stage */}
-      <section className="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
+      <section className="relative z-20 mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
         <Reveal>
           <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[#0B0B0E] p-8 text-[#F4F3EF] sm:p-14 md:p-16 shadow-2xl">
             <div

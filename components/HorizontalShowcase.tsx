@@ -32,7 +32,7 @@ export default function HorizontalShowcase({ projects }: HorizontalShowcaseProps
       className="relative border-b border-[var(--border)] bg-[var(--surface)]/45"
     >
       {/* Desktop: Sticky Scroll-Driven Horizontal Track */}
-      <div className="hidden lg:block" style={{ height: `${projects.length * 62}vh` }}>
+      <div className="relative z-20 hidden lg:block" style={{ height: `${projects.length * 62}vh` }}>
         <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
           <div className="mx-auto w-full max-w-6xl px-8 mb-8 flex items-end justify-between">
             <div className="space-y-2">
@@ -109,7 +109,7 @@ export default function HorizontalShowcase({ projects }: HorizontalShowcaseProps
       </div>
 
       {/* Mobile / Tablet: Clean Horizontal Snap Carousel */}
-      <div className="px-5 py-20 lg:hidden">
+      <div className="relative z-20 px-5 py-20 lg:hidden">
         <div className="mb-8 space-y-2">
           <p className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[var(--accent)]">
             02 / Systems &amp; Automation Suite
