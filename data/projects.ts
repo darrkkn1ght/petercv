@@ -551,7 +551,7 @@ export const projects: Project[] = [
     category: "Mobile & Web",
     year: "2026",
     role: "Creative Director & Full-Stack Engineer",
-    status: "Completed",
+    status: "Live",
     summary:
       "A bespoke white-themed gallery introductory website crafted for artists, founders, and executives — featuring a 4-panel architectural louver entrance, scroll-linked full-bleed clip-path portrait portal, word-by-word illuminated manifesto, sweeping horizontal gallery wall with lightbox, and single-file client customization.",
     problem:
@@ -607,9 +607,151 @@ export const projects: Project[] = [
       { src: "/projects/monograph-desktop.png", caption: "Portal Hero — Vertical Portrait Window & Split Typography" },
       { src: "/projects/monograph-inner.png", caption: "Scroll-Expanded Full-Bleed Cinema Frame & Introduction" },
     ],
+    liveUrl: "https://monograph-intro.vercel.app/",
     githubUrl: "https://github.com/darrkkn1ght/monograph-intro",
     accent: "#9A6B3E",
     highlights: ["Clip-Path Portal Hero", "Full-Screen Plate Lightbox", "Single-File Client Config"],
+  },
+  {
+    slug: "cinema-reel",
+    index: "08",
+    title: "Cinema Reel — Director & Videographer",
+    subtitle: "Awwwards-style dark-to-paper film portfolio with live video take switcher",
+    tier: "featured",
+    category: "Mobile & Web",
+    year: "2026",
+    role: "Creative Director & Full-Stack Engineer",
+    status: "Live",
+    summary:
+      "An Awwwards-grade film director and videographer portfolio built around real 720p HD video playback — pairing a framed 16:9 viewfinder hero with keyboard take switching (1–4) and GSAP scroll-to-full-bleed expansion, a warm archival paper manifesto with live inline video windows, hover-to-play staggered film gallery, and a DaVinci S-Log3 vs. Kodak 2383 color-grade reveal.",
+    problem:
+      "Most videographer portfolios trap showreels inside generic dark card grids with sluggish embeds and no editorial pacing, failing to showcase the director's eye for rhythm, color grading, and visual storytelling.",
+    purpose:
+      "Deliver a 60fps, zero-lag digital screening room where real moving footage carries the hero, inline typography, hover previews, and full-screen screening modals — customizable for any filmmaker via a single `data/director.ts` file.",
+    contributions: [
+      "Designed and engineered the dramatic Cinema Black (`#0B0B0B`) to Warm Archival Paper (`#FAF7F0`) hard-cut visual architecture with bold `Outfit` display typography and Cinema Red (`#FF2424`) accents.",
+      "Built the interactive `ViewfinderTakeHero` with live looping video, keyboard `1–4` NLE take switching with shutter flash, and GSAP ScrollTrigger scroll-to-full-bleed expansion.",
+      "Created the Warm Paper Manifesto (`PaperManifesto`) with GSAP word-by-word illumination and live looping miniature video windows embedded directly inside the headline.",
+      "Engineered the asymmetric staggered gallery (`AsymmetricFilmGallery`) with lazy-loaded hover-to-play silent video previews, GSAP shutter clip-path wipes, full-screen HTML5 screening modal, and the interactive DaVinci `ColorGradeSlider` with auto-sweep reveal.",
+    ],
+    designDecisions: [
+      "Used `preload=\"none\"` on gallery hover videos and GPU-composited GSAP transforms so the page stays silky 60fps with zero layout shift on desktop and mobile.",
+      "Paired a dark screening-room hero and color-grading room with calm warm archival paper (`#FAF7F0`) editorial sections for museum-grade contrast.",
+    ],
+    architecture: [
+      {
+        layer: "GSAP ScrollTrigger & Live Media",
+        tech: "Next.js 16 · React 19 · GSAP ScrollTrigger · Framer Motion",
+        detail: "Scrubbed viewfinder expansion, shutter clip-path reveals, internal scroll parallax, and live HTML5 `<video>` playback across hero, manifesto, and gallery.",
+      },
+      {
+        layer: "Single-File Director Config",
+        tech: "TypeScript · Dynamic OG & Favicon",
+        detail: "Centralized `data/director.ts` managing reels, cuts, camera/lens/grade specs, services, and booking links.",
+      },
+    ],
+    features: [
+      "Interactive 16:9 Viewfinder Hero with 1–4 keyboard take switching and GSAP full-bleed scroll expansion",
+      "Warm Archival Paper Manifesto with live looping inline video windows and word-by-word illumination",
+      "Asymmetric staggered film gallery with hover-to-play silent video previews and full-screen screening modal",
+      "Interactive DaVinci Resolve S-Log3 RAW vs. Kodak 2383 35mm drag-comparison slider with GSAP auto-sweep",
+    ],
+    challenges: [
+      {
+        challenge: "Running 7 live video elements across hero, manifesto, and gallery without causing scroll jank or heavy initial payloads.",
+        solution: "Optimized 720p HD clips with crisp poster frames, lazy `preload=\"none\"` hover loading in the gallery, and GPU-only GSAP transforms.",
+      },
+    ],
+    techStack: [
+      "Next.js 16",
+      "TypeScript",
+      "GSAP ScrollTrigger",
+      "Framer Motion",
+      "Tailwind CSS v4",
+    ],
+    visualType: "screenshot",
+    previewVariant: "screenshot",
+    image: "/projects/cinema-reel-desktop.png",
+    gallery: [
+      { src: "/projects/cinema-reel-desktop.png", caption: "Viewfinder Take Stage — Live Video Hero & 1–4 Take Switcher" },
+      { src: "/projects/cinema-reel-inner.png", caption: "Warm Archival Paper Manifesto with Live Inline Video Windows" },
+      { src: "/projects/cinema-reel-mobile.png", caption: "Responsive Mobile Viewfinder Framing (0px Overflow)" },
+    ],
+    liveUrl: "https://cinema-reel-kappa.vercel.app/",
+    githubUrl: "https://github.com/darrkkn1ght/cinema-reel",
+    accent: "#FF2424",
+    highlights: ["Live 720p Video Playback", "GSAP ScrollTrigger", "DaVinci Grade Slider"],
+  },
+  {
+    slug: "atelier-solis",
+    index: "09",
+    title: "Atelier Solis — Architecture & Interiors",
+    subtitle: "Multi-page AD100-inspired luxury architecture & spatial interiors flagship",
+    tier: "featured",
+    category: "Mobile & Web",
+    year: "2026",
+    role: "Creative Director & Full-Stack Engineer",
+    status: "Live",
+    summary:
+      "A multi-page luxury architecture and spatial interior design studio platform inspired by world-class AD100 / RIBA practices — featuring a 100vh full-bleed facade hero with Italian Bodoni Moda datum typography and circular building scrubbers, inline baseline navigation, variable-scale horizontal exhibition wall, printed monograph single-plate spreads, and dedicated commission monograph routes.",
+    problem:
+      "High-ticket architecture and interior practices require calm spatial authority, proportion, and photographic permanence — not noisy SaaS templates or generic portfolio cards.",
+    purpose:
+      "Build a complete 5-route architectural studio flagship (`/`, `/projects`, `/projects/[slug]`, `/studio`, `/contact`) combining museum-grade limestone restraint with interactive spatial discovery.",
+    contributions: [
+      "Art-directed and engineered the warm limestone (`#F1F0EC`), gallery white (`#FFFFFF`), and deep graphite (`#171716`) identity pairing Italian `Bodoni Moda` display typography with `Manrope`.",
+      "Built the 100vh `FacadeHero` with a 4-bay structural masthead and 3 overlapping circular facade scrubbers that crossfade full-bleed residences and update the architectural thesis live.",
+      "Engineered the transparent-to-limestone `SiteHeader` with inline single-baseline navigation expansion, the variable-scale `ExhibitionStrip` gallery wall, GSAP parallax `MonographSpreads`, and the asymmetric hairline `DisciplinesIndex`.",
+      "Built all 4 static-generated project monograph routes (`/projects/[slug]`), the Grid ↔ Architectural Register List archive (`/projects`), Practice page (`/studio`), and interactive Commission Inquiry configurator (`/contact`).",
+    ],
+    designDecisions: [
+      "Eliminated decorative cards, heavy drop shadows, and glowing badges in favor of 1px architectural hairlines, uncropped monograph plates, and generous negative space.",
+      "Used Next.js `generateStaticParams` across all commission monograph pages so every route pre-renders as instant static HTML.",
+    ],
+    architecture: [
+      {
+        layer: "Multi-Page Static Architecture",
+        tech: "Next.js 16 App Router · React 19 · SSG (`generateStaticParams`)",
+        detail: "12 pre-rendered static routes covering Homepage, Editorial/Index Archive, 4 Project Monographs, Practice, and Commission Inquiry.",
+      },
+      {
+        layer: "Spatial Motion & Typography",
+        tech: "GSAP ScrollTrigger · Framer Motion · Bodoni Moda · Manrope",
+        detail: "Subtle scroll-scrubbed monograph plate parallax, smooth facade crossfades, and inline navigation transitions.",
+      },
+    ],
+    features: [
+      "100vh Full-Bleed Facade Hero with Bodoni Moda structural datum & circular facade scrubbers",
+      "Variable-scale horizontal architectural Exhibition Wall and John Pawson-style Monograph Spreads",
+      "Filterable Projects Archive with Editorial Grid ↔ Architectural Index Register switcher",
+      "Dedicated `/projects/[slug]` monograph pages with material specifications and next-project flow",
+      "Interactive Private Commission Inquiry configurator (`/contact`) with typology & area selectors",
+    ],
+    challenges: [
+      {
+        challenge: "Creating an unmistakable international architecture aesthetic completely distinct from tech and film portfolios.",
+        solution: "Adopted authentic AD100/RIBA layout grammar: full-bleed facade scrubbing, inline baseline nav expansion, variable-scale exhibition plates, and hairline discipline ledgers.",
+      },
+    ],
+    techStack: [
+      "Next.js 16",
+      "TypeScript",
+      "GSAP ScrollTrigger",
+      "Framer Motion",
+      "Tailwind CSS v4",
+    ],
+    visualType: "screenshot",
+    previewVariant: "screenshot",
+    image: "/projects/atelier-solis-desktop.png",
+    gallery: [
+      { src: "/projects/atelier-solis-desktop.png", caption: "100vh Facade Hero — Bodoni Moda Structural Datum & Circular Scrubbers" },
+      { src: "/projects/atelier-solis-inner.png", caption: "Variable-Scale Horizontal Architectural Exhibition Wall" },
+      { src: "/projects/atelier-solis-mobile.png", caption: "Responsive Mobile Facade Hero (0px Overflow)" },
+    ],
+    liveUrl: "https://atelier-solis-plum.vercel.app/",
+    githubUrl: "https://github.com/darrkkn1ght/atelier-solis",
+    accent: "#171716",
+    highlights: ["12 Pre-Rendered Routes", "Bodoni Moda Facade Hero", "Editorial / Index Archive"],
   },
 
   // =========================================================================
