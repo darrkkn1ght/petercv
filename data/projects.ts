@@ -542,13 +542,82 @@ export const projects: Project[] = [
     accent: "#22C55E",
     highlights: ["Flutterwave Webhooks", "AES-256-GCM Encrypted Vault", "Integer-Safe Ledger Math"],
   },
+  {
+    slug: "monograph-intro",
+    index: "07",
+    title: "Monograph — Luxury Personal Brand",
+    subtitle: "White-themed gallery introductory experience with scroll-linked portal zoom",
+    tier: "featured",
+    category: "Mobile & Web",
+    year: "2026",
+    role: "Creative Director & Full-Stack Engineer",
+    status: "Completed",
+    summary:
+      "A bespoke white-themed gallery introductory website crafted for artists, founders, and executives — featuring a 4-panel architectural louver entrance, scroll-linked full-bleed clip-path portrait portal, word-by-word illuminated manifesto, sweeping horizontal gallery wall with lightbox, and single-file client customization.",
+    problem:
+      "Artists, executives, and non-technical founders need an unforgettable digital introduction that radiates taste, restraint, and stature — completely distinct from dark developer portfolios.",
+    purpose:
+      "Deliver a gallery-grade, Awwwards-caliber personal monograph where every detail (name, portrait, ventures, gallery plates, and socials) can be swapped in minutes from a single typed configuration file.",
+    contributions: [
+      "Art-directed and engineered the warm alabaster (`#F9F8F4`), deep espresso (`#141413`), and Burnished Bronze (`#9A6B3E`) visual identity with `Anton`, `Bricolage Grotesque`, and `DM Sans` typography.",
+      "Built the scroll-linked `PortalHero` using Framer Motion `useScroll` + `clip-path` expansion so the split headline parts cleanly while the vertical portrait opens into a full-bleed `100vw × 100vh` cinema stage.",
+      "Engineered the 4-panel architectural louver entrance, word-by-word scroll-illuminated manifesto, pinned full-bleed exhibition takeover, sweeping right-to-left Gallery Wall with full-screen Plate Lightbox, and dark espresso Collector's Finale.",
+      "Structured a single-file `data/profile.ts` configuration plus dynamic `app/opengraph-image.tsx` and `app/icon.tsx` so any client brand can be deployed in minutes.",
+    ],
+    designDecisions: [
+      "Used `clip-path: inset(...)` instead of CSS `scale` on the hero portal so portrait facial framing stays razor-sharp at every scroll step without cropping.",
+      "Paired a luminous alabaster gallery canvas with a contrasting deep espresso Collector's Finale for dramatic visual rhythm.",
+    ],
+    architecture: [
+      {
+        layer: "Scroll Choreography & Motion",
+        tech: "Next.js 16 · React 19 · Framer Motion · Tailwind CSS v4",
+        detail: "GPU-composited `useScroll` + `useSpring` timelines driving the Portal Hero, Exhibition Takeover, Word Manifesto, and Sweeping Gallery Wall.",
+      },
+      {
+        layer: "Single-File Client Config",
+        tech: "TypeScript · Dynamic OG & Favicon Generation",
+        detail: "Centralized `data/profile.ts` powering all copy, photography, ventures, socials, and dynamically generated Open Graph cards.",
+      },
+    ],
+    features: [
+      "Zero-flash 4-panel architectural louver entrance with 360° spinning monogram",
+      "Scroll-linked full-bleed clip-path Portal Hero with parting split typography",
+      "Word-by-word scroll-illuminated Manifesto and pinned Exhibition Takeover",
+      "Sweeping right-to-left Gallery Wall with full-screen keyboard-navigable Plate Lightbox",
+      "Live dual-city header clock (Lagos · London) and custom bronze editorial cursor",
+    ],
+    challenges: [
+      {
+        challenge: "Expanding a vertical 3:4 portrait into a full-bleed 16:9 widescreen hero without awkwardly cropping the subject's face.",
+        solution: "Engineered a vertical `clip-path: inset(11% 34% 11% 34%)` window anchored at `object-[50%_22%]` that smoothly opens to `inset(0%)` on scroll.",
+      },
+    ],
+    techStack: [
+      "Next.js 16",
+      "TypeScript",
+      "Framer Motion",
+      "Tailwind CSS v4",
+      "Custom OG Generation",
+    ],
+    visualType: "screenshot",
+    previewVariant: "screenshot",
+    image: "/projects/monograph-desktop.png",
+    gallery: [
+      { src: "/projects/monograph-desktop.png", caption: "Portal Hero — Vertical Portrait Window & Split Typography" },
+      { src: "/projects/monograph-inner.png", caption: "Scroll-Expanded Full-Bleed Cinema Frame & Introduction" },
+    ],
+    githubUrl: "https://github.com/darrkkn1ght/monograph-intro",
+    accent: "#9A6B3E",
+    highlights: ["Clip-Path Portal Hero", "Full-Screen Plate Lightbox", "Single-File Client Config"],
+  },
 
   // =========================================================================
-  // SELECTED EARLIER WORK TIER (07 — 12)
+  // SELECTED EARLIER WORK TIER (08 — 13)
   // =========================================================================
   {
     slug: "tamberma",
-    index: "07",
+    index: "08",
     title: "Tamberma Restaurant",
     subtitle: "Multi-cuisine hospitality & dining web experience",
     tier: "archive",
@@ -594,7 +663,7 @@ export const projects: Project[] = [
   },
   {
     slug: "taskly",
-    index: "08",
+    index: "09",
     title: "Taskly",
     subtitle: "Conversion-focused startup landing page with smooth motion",
     tier: "archive",
@@ -635,7 +704,7 @@ export const projects: Project[] = [
   },
   {
     slug: "salesly",
-    index: "09",
+    index: "10",
     title: "Salesly",
     subtitle: "Admin analytics dashboard with interactive data visualization",
     tier: "archive",
@@ -677,7 +746,7 @@ export const projects: Project[] = [
   },
   {
     slug: "shopnow",
-    index: "10",
+    index: "11",
     title: "ShopNow",
     subtitle: "Mobile-first e-commerce app with Firebase integration",
     tier: "archive",
@@ -719,7 +788,7 @@ export const projects: Project[] = [
   },
   {
     slug: "habitify",
-    index: "11",
+    index: "12",
     title: "Habitify",
     subtitle: "Daily habit-tracking mobile app with progress visualization",
     tier: "archive",
@@ -760,7 +829,7 @@ export const projects: Project[] = [
   },
   {
     slug: "haven-word",
-    index: "12",
+    index: "13",
     title: "Haven Word Church",
     subtitle: "Community church web platform for sermons & events",
     tier: "archive",
